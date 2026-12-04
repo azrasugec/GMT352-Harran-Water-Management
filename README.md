@@ -5,7 +5,8 @@
 - Department: Geomatics Engineering
 - Course: GMT 352 – Geographical Information Systems
 - Instructor: Dr. Berk Anbaroğlu
-- Student: Azra Sügeç
+- Student: Azra Sugeç
+- Student ID: 2220674062
 
 ## Project Overview
 This project aims to design and develop a GIS-based decision support system for agricultural water management in the Harran Plain, Türkiye.
