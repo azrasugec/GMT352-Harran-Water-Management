@@ -110,17 +110,15 @@ erDiagram
         string source_reference
     }
 
-    classDef land fill:#142E36,stroke:#00D4E8,color:#E5FBFF,stroke-width:2px;
-    classDef crop fill:#193326,stroke:#52E08C,color:#E8FFF0,stroke-width:2px;
-    classDef satellite fill:#2D2140,stroke:#B780FF,color:#F3E9FF,stroke-width:2px;
-    classDef weather fill:#192B43,stroke:#53A5FF,color:#E9F3FF,stroke-width:2px;
-    classDef irrigation fill:#3A2A1B,stroke:#FFAE52,color:#FFF2E2,stroke-width:2px;
-
-    class WATER_MANAGEMENT_UNIT,AGRICULTURAL_PARCEL land;
-    class CROP,PARCEL_CROP crop;
-    class SATELLITE_ACQUISITION,ENVIRONMENTAL_OBSERVATION satellite;
-    class METEOROLOGICAL_STATION,METEOROLOGICAL_OBSERVATION weather;
-    class IRRIGATION_EVENT irrigation;
+    style WATER_MANAGEMENT_UNIT fill:#142E36,stroke:#00D4E8,color:#E5FBFF,stroke-width:2px
+    style AGRICULTURAL_PARCEL fill:#142E36,stroke:#00D4E8,color:#E5FBFF,stroke-width:2px
+    style CROP fill:#193326,stroke:#52E08C,color:#E8FFF0,stroke-width:2px
+    style PARCEL_CROP fill:#193326,stroke:#52E08C,color:#E8FFF0,stroke-width:2px
+    style SATELLITE_ACQUISITION fill:#2D2140,stroke:#B780FF,color:#F3E9FF,stroke-width:2px
+    style ENVIRONMENTAL_OBSERVATION fill:#2D2140,stroke:#B780FF,color:#F3E9FF,stroke-width:2px
+    style METEOROLOGICAL_STATION fill:#192B43,stroke:#53A5FF,color:#E9F3FF,stroke-width:2px
+    style METEOROLOGICAL_OBSERVATION fill:#192B43,stroke:#53A5FF,color:#E9F3FF,stroke-width:2px
+    style IRRIGATION_EVENT fill:#3A2A1B,stroke:#FFAE52,color:#FFF2E2,stroke-width:2px
 ```
 
 ## Colour Legend
