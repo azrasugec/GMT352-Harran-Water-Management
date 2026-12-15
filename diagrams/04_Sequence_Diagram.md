@@ -13,32 +13,47 @@ sequenceDiagram
     participant Service as WaterAnalysisService
     participant DB as PostgreSQL / PostGIS
 
-    User->>Entry: Enter parcel code and date range
-    Entry->>Service: Request parcel observation history
-    Service->>Service: Validate required inputs and date order
+    rect rgb(24, 53, 88)
+        User->>Entry: Enter parcel code and date range
+        Entry->>Service: Request parcel observation history
+        Service->>Service: Validate required inputs and date order
+    end
 
     alt Invalid input
-        Service-->>Entry: Return validation message
-        Entry-->>User: Explain required correction
+        rect rgb(91, 30, 65)
+            Service-->>Entry: Return validation message
+            Entry-->>User: Explain required correction
+        end
     else Valid input
-        Service->>DB: Find parcel using its unique code
-        DB-->>Service: Return parcel identifier or no match
+        rect rgb(60, 32, 100)
+            Service->>DB: Find parcel using its unique code
+            DB-->>Service: Return parcel identifier or no match
+        end
 
         alt Parcel not found
-            Service-->>Entry: Return parcel-not-found message
-            Entry-->>User: Display parcel-not-found message
+            rect rgb(91, 30, 65)
+                Service-->>Entry: Return parcel-not-found message
+                Entry-->>User: Display parcel-not-found message
+            end
         else Parcel found
-            Service->>DB: Query linked observations and acquisitions
-            Note over Service,DB: Filter by parcel, acquisition date and documented quality rules.<br/>Order results by acquisition date.
-            DB-->>Service: Return matching records
+            rect rgb(15, 76, 79)
+                Service->>DB: Join observations and acquisitions
+                Service->>DB: Filter by parcel, date range and quality
+                Service->>DB: Order results by acquisition date
+                DB-->>Service: Return matching records
+            end
 
             alt No qualifying observations
-                Service-->>Entry: Return empty result with explanation
-                Entry-->>User: Display no qualifying observations
+                rect rgb(86, 58, 24)
+                    Service-->>Entry: Return empty result with explanation
+                    Entry-->>User: Display no qualifying observations
+                end
             else Qualifying observations found
-                Service->>Service: Format values, units, quality and provenance
-                Service-->>Entry: Return chronological observation history
-                Entry-->>User: Present table or query result
+                rect rgb(24, 78, 55)
+                    Service->>Service: Format values, units, quality and provenance
+                    Service-->>Entry: Return chronological observation history
+                    Entry-->>User: Present table or query result
+                end
             end
         end
     end
