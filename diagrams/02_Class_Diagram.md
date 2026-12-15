@@ -109,7 +109,29 @@ classDiagram
     WaterAnalysisService ..> MeteorologicalStation : uses locations
     WaterAnalysisService ..> MeteorologicalObservation : retrieves
     WaterAnalysisService ..> IrrigationEvent : summarises
+
+    style WaterManagementUnit fill:#142E36,stroke:#00D4E8,color:#E5FBFF,stroke-width:2px
+    style AgriculturalParcel fill:#142E36,stroke:#00D4E8,color:#E5FBFF,stroke-width:2px
+    style Crop fill:#193326,stroke:#52E08C,color:#E8FFF0,stroke-width:2px
+    style ParcelCrop fill:#193326,stroke:#52E08C,color:#E8FFF0,stroke-width:2px
+    style SatelliteAcquisition fill:#2D2140,stroke:#B780FF,color:#F3E9FF,stroke-width:2px
+    style EnvironmentalObservation fill:#2D2140,stroke:#B780FF,color:#F3E9FF,stroke-width:2px
+    style MeteorologicalStation fill:#192B43,stroke:#53A5FF,color:#E9F3FF,stroke-width:2px
+    style MeteorologicalObservation fill:#192B43,stroke:#53A5FF,color:#E9F3FF,stroke-width:2px
+    style IrrigationEvent fill:#3A2A1B,stroke:#FFAE52,color:#FFF2E2,stroke-width:2px
+    style WaterAnalysisService fill:#3B2039,stroke:#FF70C5,color:#FFE8F7,stroke-width:3px
 ```
+
+## Colour Legend
+
+| Colour | Class Group |
+|---|---|
+| Turquoise | Water-management units and agricultural parcels |
+| Green | Crops and cultivation periods |
+| Purple | Satellite acquisitions and environmental observations |
+| Blue | Meteorological stations and observations |
+| Orange | Irrigation events |
+| Pink | Analysis service |
 
 ## Responsibilities
 
