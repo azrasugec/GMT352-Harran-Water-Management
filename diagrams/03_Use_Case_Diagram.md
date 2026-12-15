@@ -30,20 +30,30 @@ flowchart TB
 
     GIS --- UC01
     GIS --- UC02
-
     ENG --- UC03
     ENG --- UC05
     ENG --- UC07
-
     RES --- UC03
     RES --- UC07
-
     WM --- UC04
     WM --- UC06
-
     DBA --- UC08
-
     FARM --- UC09
+
+    classDef actor fill:#E8EFF8,stroke:#91A9C4,color:#263B53,stroke-width:1px;
+    classDef data fill:#EEE8F6,stroke:#AE9BC7,color:#49365F,stroke-width:1px;
+    classDef analysis fill:#E5F1EB,stroke:#8FB5A1,color:#294D3D,stroke-width:1px;
+    classDef admin fill:#F8EDDF,stroke:#C8AA82,color:#60482D,stroke-width:1px;
+    classDef farmer fill:#F5E7EC,stroke:#C59BAA,color:#613B49,stroke-width:1px;
+
+    class GIS,ENG,RES,WM,DBA,FARM actor;
+    class UC01,UC02 data;
+    class UC03,UC04,UC05,UC06,UC07 analysis;
+    class UC08 admin;
+    class UC09 farmer;
+
+    style SYSTEM fill:#F5F6F8,stroke:#A8B2C0,color:#334155,stroke-width:1px;
+    linkStyle default stroke:#9AA7B5,stroke-width:1px;
 ```
 
 ## Actor Responsibilities
