@@ -40,11 +40,11 @@ flowchart TB
     DBA --- UC08
     FARM --- UC09
 
-    classDef actor fill:#E8EFF8,stroke:#91A9C4,color:#263B53,stroke-width:1px;
-    classDef data fill:#EEE8F6,stroke:#AE9BC7,color:#49365F,stroke-width:1px;
-    classDef analysis fill:#E5F1EB,stroke:#8FB5A1,color:#294D3D,stroke-width:1px;
-    classDef admin fill:#F8EDDF,stroke:#C8AA82,color:#60482D,stroke-width:1px;
-    classDef farmer fill:#F5E7EC,stroke:#C59BAA,color:#613B49,stroke-width:1px;
+    classDef actor fill:#192B3C,stroke:#619FCB,color:#E1EDF7,stroke-width:1.5px;
+    classDef data fill:#30263F,stroke:#AA86CF,color:#EEE4FA,stroke-width:1.5px;
+    classDef analysis fill:#20372F,stroke:#72B69B,color:#E0F2E9,stroke-width:1.5px;
+    classDef admin fill:#3C3022,stroke:#CCA66D,color:#F4E8D5,stroke-width:1.5px;
+    classDef farmer fill:#3B2633,stroke:#C68DA9,color:#F6E2EC,stroke-width:1.5px;
 
     class GIS,ENG,RES,WM,DBA,FARM actor;
     class UC01,UC02 data;
@@ -52,8 +52,8 @@ flowchart TB
     class UC08 admin;
     class UC09 farmer;
 
-    style SYSTEM fill:#F5F6F8,stroke:#A8B2C0,color:#334155,stroke-width:1px;
-    linkStyle default stroke:#9AA7B5,stroke-width:1px;
+    style SYSTEM fill:#111820,stroke:#465465,color:#C6D2DF,stroke-width:1px;
+    linkStyle default stroke:#718399,stroke-width:1px;
 ```
 
 ## Actor Responsibilities
