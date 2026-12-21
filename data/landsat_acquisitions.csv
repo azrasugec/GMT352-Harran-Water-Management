@@ -1,0 +1,4 @@
+product_id,satellite,sensor,acquisition_date,processing_level,cloud_cover_pct,source_reference
+LC08_L2SP_173035_20250730_02_T1,Landsat 8,OLI/TIRS,2025-07-30,L2SP,0.21,https://earth-search.aws.element84.com/v1/collections/landsat-c2-l2/items/LC08_L2SP_173035_20250730_02_T1
+LC09_L2SP_172034_20250731_02_T1,Landsat 9,OLI/TIRS,2025-07-31,L2SP,5.31,https://earth-search.aws.element84.com/v1/collections/landsat-c2-l2/items/LC09_L2SP_172034_20250731_02_T1
+LC09_L2SP_172035_20250731_02_T1,Landsat 9,OLI/TIRS,2025-07-31,L2SP,0.03,https://earth-search.aws.element84.com/v1/collections/landsat-c2-l2/items/LC09_L2SP_172035_20250731_02_T1

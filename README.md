@@ -40,4 +40,4 @@ The proposed system will integrate Landsat 8/9 satellite observations, evapotran
 - 27 December: Final report.
 
 ## Project Status
-Under development.
+The Stage 3 PostGIS schema, demo dataset, Landsat metadata import and five SQL queries are available in the [database implementation guide](sql/README.md).
