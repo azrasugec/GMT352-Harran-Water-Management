@@ -90,7 +90,7 @@ Farmers and water user associations can use parcel summaries and management-unit
 
 These results use the synthetic demonstration records. See [the five SQL queries](sql/03_queries.sql) and [the QGIS view](sql/05_qgis_view.sql).
 
-![Visual summary of the five PostGIS queries on synthetic demonstration data](outputs/Harran_Query_Results.jpg)
+![Visual summary of the five PostGIS queries on synthetic demonstration data](outputs/Harran_Query_Results_Color_Charts.jpg)
 
 ### Geometry query on Ministry data
 
