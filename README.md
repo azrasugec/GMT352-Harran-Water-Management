@@ -134,6 +134,12 @@ The supplied Harran layer contains a single dissolved MultiPolygon. Its polygon 
 
 ![Charts showing the five Ministry geometry query results from pgAdmin](outputs/Harran_Ministry_Query_Results.jpg)
 
+#### R-05 in QGIS
+
+![QGIS map showing the 1 km buffer in red and the clipped Ministry polygons in purple](outputs/Harran_R05_Buffer_QGIS.webp)
+
+The red outline shows the 1 km buffer. Purple marks the portions of Ministry polygons inside the buffer, covering **61.98 ha (19.74%)**. Background imagery: Google Satellite.
+
 [PostGIS and pgAdmin queries](sql/07_ministry_postgis_queries.sql). All five results were also reproduced in pgAdmin after importing the source layer through QGIS.
 
 </details>
