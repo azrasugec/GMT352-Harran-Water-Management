@@ -92,5 +92,17 @@ These results use the synthetic demonstration records. See [the five SQL queries
 
 ![Visual summary of the five PostGIS queries on synthetic demonstration data](outputs/Harran_Query_Results.jpg)
 
+### Geometry query on Ministry data
+
+A separate geometry query on `FB_A0_DISSOLVE.gpkg` returned **one dissolved MultiPolygon with 7,434 polygon components** and a total mapped area of **1,681.86 km²** in EPSG:32637. The component count describes the dissolved geometry. Individual parcel identifiers and parcel-level ETa, irrigation and weather measurements are required to run the corresponding demonstration queries on observed data.
+
+```sql
+SELECT ST_NumGeometries(geom) AS polygon_components,
+       ROUND(ST_Area(geom) / 1000000.0, 2) AS area_km2
+FROM dissolved;
+```
+
+The geometry query was run on the source GeoPackage with GDAL's SQLite dialect.
+
 ## Project Status
 The Stage 3 PostGIS schema, demo dataset, Landsat metadata import and five SQL queries are available in the [database implementation guide](sql/README.md).
