@@ -82,7 +82,18 @@ Farmers and water user associations can use parcel summaries and management-unit
 - 22 December: Database implementation and spatial queries.
 - 27 December: Final report.
 
-## Five Demonstration Queries
+## Parcel Queries and Results
+
+Select a dataset below to view its parcel map, SQL, result table and charts.
+
+<details>
+<summary><strong>Sentetik Parseller · Synthetic parcels</strong></summary>
+
+### Synthetic parcel map
+
+![QGIS map of the 200 synthetic parcels, with the 58 selected ETa results highlighted](outputs/Harran_Synthetic_Parcel_Map.jpg)
+
+### Five Demonstration Queries
 
 [Open the sequence diagram for Q-01, the parcel-history query](diagrams/04_Sequence_Diagram.md)
 
@@ -98,7 +109,16 @@ These results use the synthetic demonstration records. See [the five SQL queries
 
 ![Visual summary of the five PostGIS queries on synthetic demonstration data](outputs/Harran_Query_Results_Color_Charts.jpg)
 
-## Five geometry queries on Ministry data
+</details>
+
+<details>
+<summary><strong>Orijinal Parseller · Ministry parcel geometries</strong></summary>
+
+### Ministry parcel map
+
+![Harran Plain with the Ministry-supplied dissolved parcel boundaries](outputs/Harran_Parcel_Boundaries.jpg)
+
+### Five geometry queries on Ministry data
 
 The supplied Harran layer contains a single dissolved MultiPolygon. Its polygon components were extracted for these queries. The component count refers to pieces of the dissolved geometry. The reference point at 39.031° E, 36.863° N is a selected analysis point.
 
@@ -115,6 +135,8 @@ The supplied Harran layer contains a single dissolved MultiPolygon. Its polygon 
 ![Charts showing the five Ministry geometry query results from pgAdmin](outputs/Harran_Ministry_Query_Results.jpg)
 
 [PostGIS and pgAdmin queries](sql/07_ministry_postgis_queries.sql). All five results were also reproduced in pgAdmin after importing the source layer through QGIS.
+
+</details>
 
 ## Project Status
 The Stage 3 PostGIS schema, demo dataset, Landsat metadata import and five SQL queries are available in the [database implementation guide](sql/README.md).
