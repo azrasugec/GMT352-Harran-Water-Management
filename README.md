@@ -13,6 +13,41 @@ This project aims to design and develop a GIS-based decision support system for 
 
 The proposed system will integrate Landsat 8/9 satellite observations, evapotranspiration estimates, meteorological data and agricultural parcel information into a spatial database.
 
+## Study Area
+
+The project focuses on the Harran Plain in Şanlıurfa, Türkiye. Parcel polygons and meteorological points are stored in **WGS 84 / UTM zone 37N (EPSG:32637)** for area and distance calculations.
+
+- [Open the study area map, zoomed to the Harran Plain](https://www.openstreetmap.org/#map=12/36.8057/38.9516) · © OpenStreetMap contributors
+- [Download the QGIS map of the ETa threshold query](https://raw.githubusercontent.com/azrasugec/GMT352-Harran-Water-Management/main/outputs/Harran_Stage3_ETa_Map.pdf) · 58 selected parcels out of 200 synthetic demo geometries
+
+## Mini-World
+
+The mini-world represents agricultural water monitoring in the Harran Plain. Each agricultural parcel belongs to one water-management unit. A parcel can have crop records, environmental observations and irrigation events on different dates. Environmental observations link the parcel to a Landsat scene, while meteorological observations are recorded by location and date. These relationships let users query parcel history, compare management units and identify parcels above an ETa threshold.
+
+The course demonstration uses synthetic parcel geometries, ETa values and irrigation records, alongside real catalogue metadata for three Landsat 8/9 scenes.
+
+## Actors and Users
+
+| Actor | Role in the system |
+|---|---|
+| Water-management specialist | Compares management units and identifies parcels above an ETa threshold. |
+| Agricultural engineer | Reviews crop conditions, ETa, NDVI, surface temperature and meteorological observations. |
+| GIS and remote-sensing specialist | Imports geometries and scene records, checks data quality and prepares maps. |
+| Researcher | Queries historical observations and compares dates or areas. |
+| Database administrator | Maintains tables, relationships, data integrity and access. |
+| Farmer | May view information for an authorised parcel in the conceptual design. |
+
+## Stakeholders
+
+Farmers and water user associations can use parcel summaries and management-unit comparisons. The State Hydraulic Works (DSİ), the Ministry of Agriculture and Forestry, and local authorities are potential beneficiaries for planning and monitoring. Universities and researchers can use non-confidential results for agricultural water-management studies.
+
+## Requirements and Diagrams
+
+- [Mini-world, actors and stakeholders](docs/06_Mini_World_and_Stakeholders.md)
+- [Requirements Part I](docs/05_Requirements_Part_I.md) · Functional, data and non-functional requirements
+- [Requirements Part II](docs/07_Requirements_Part_II.md) · Business rules, five demonstration queries and acceptance criteria
+- [ER diagram](diagrams/01_ER_Diagram.md) · [Class diagram](diagrams/02_Class_Diagram.md) · [Use-case diagram](diagrams/03_Use_Case_Diagram.md) · [Sequence diagram](diagrams/04_Sequence_Diagram.md)
+
 ## Project Objectives
 - Monitor agricultural water consumption.
 - Analyse spatial and temporal variations in evapotranspiration.
