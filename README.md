@@ -17,6 +17,8 @@ The proposed system will integrate Landsat 8/9 satellite observations, evapotran
 
 The project focuses on the Harran Plain in Şanlıurfa, Türkiye. Parcel polygons and meteorological points are stored in **WGS 84 / UTM zone 37N (EPSG:32637)** for area and distance calculations.
 
+![Study area map of the Harran Plain between Harran and Akçakale](outputs/Harran_Study_Area.png)
+
 - [Open the study area map, zoomed to the Harran Plain](https://www.openstreetmap.org/#map=12/36.8057/38.9516) · © OpenStreetMap contributors
 - [Download the QGIS map of the ETa threshold query](https://raw.githubusercontent.com/azrasugec/GMT352-Harran-Water-Management/main/outputs/Harran_Stage3_ETa_Map.pdf) · 58 selected parcels out of 200 synthetic demo geometries
 
