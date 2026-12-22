@@ -436,58 +436,7 @@ Select a dataset below to view its parcel map, SQL, result table and charts.
 
 Follow the parcel-history request from the user through input validation and the database query to the returned observations.
 
-```mermaid
-sequenceDiagram
-    actor User as Agricultural Engineer / Researcher
-    participant Entry as Query Entry Point
-    participant Service as WaterAnalysisService
-    participant DB as PostgreSQL / PostGIS
-
-    rect rgb(24, 53, 88)
-        User->>Entry: Enter parcel code and date range
-        Entry->>Service: Request parcel observation history
-        Service->>Service: Validate required inputs and date order
-    end
-
-    alt Invalid input
-        rect rgb(91, 30, 65)
-            Service-->>Entry: Return validation message
-            Entry-->>User: Explain required correction
-        end
-    else Valid input
-        rect rgb(60, 32, 100)
-            Service->>DB: Find parcel using its unique code
-            DB-->>Service: Return parcel identifier or no match
-        end
-
-        alt Parcel not found
-            rect rgb(91, 30, 65)
-                Service-->>Entry: Return parcel-not-found message
-                Entry-->>User: Display parcel-not-found message
-            end
-        else Parcel found
-            rect rgb(15, 76, 79)
-                Service->>DB: Join observations and acquisitions
-                Service->>DB: Filter by parcel, date range and quality
-                Service->>DB: Order results by acquisition date
-                DB-->>Service: Return matching records
-            end
-
-            alt No qualifying observations
-                rect rgb(86, 58, 24)
-                    Service-->>Entry: Return empty result with explanation
-                    Entry-->>User: Display no qualifying observations
-                end
-            else Qualifying observations found
-                rect rgb(24, 78, 55)
-                    Service->>Service: Format values, units, quality and provenance
-                    Service-->>Entry: Return chronological observation history
-                    Entry-->>User: Present table or query result
-                end
-            end
-        end
-    end
-```
+![Q-01 sequence diagram showing the parcel history request, validation, database query and returned result](outputs/Harran_Q01_Sequence.jpg)
 
 [Full diagram notes](diagrams/04_Sequence_Diagram.md)
 

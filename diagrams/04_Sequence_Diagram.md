@@ -6,7 +6,12 @@ This sequence diagram describes how an agricultural engineer or researcher retri
 
 The interaction follows UC-03 in `docs/07_Requirements_Part_II.md`.
 
-```mermaid
+![Q-01 sequence diagram showing the parcel history request, validation, database query and returned result](../outputs/Harran_Q01_Sequence.jpg)
+
+<details>
+<summary>Mermaid source</summary>
+
+```text
 sequenceDiagram
     actor User as Agricultural Engineer / Researcher
     participant Entry as Query Entry Point
@@ -58,6 +63,8 @@ sequenceDiagram
         end
     end
 ```
+
+</details>
 
 ## Participants
 
