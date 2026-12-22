@@ -1,5 +1,11 @@
 # GIS-Based Agricultural Water Management Decision Support System for the Harran Plain
 
+[Study area](#study-area) · [Mini-world](#mini-world) · [Actors and users](#actors-and-users) · [Requirements and diagrams](#requirements-and-diagrams) · [Query results](#parcel-queries-and-results)
+
+| Database | Synthetic demonstration | Ministry geometry analysis |
+| :---: | :---: | :---: |
+| **9** PostGIS tables | **200** example parcels · **5** queries | **7,434** polygon components · **5** queries |
+
 ## Course Information
 - University: Hacettepe University
 - Department: Geomatics Engineering
@@ -12,6 +18,26 @@
 This project aims to design and develop a GIS-based decision support system for agricultural water management in the Harran Plain, Türkiye.
 
 The proposed system will integrate Landsat 8/9 satellite observations, evapotranspiration estimates, meteorological data and agricultural parcel information into a spatial database.
+
+## Data and Analysis Workflow
+
+```mermaid
+flowchart LR
+    S["Synthetic demo records"] --> P["PostGIS spatial queries"]
+    M["Ministry parcel geometries"] --> P
+    P --> Q["SQL result tables"]
+    P --> V["QGIS maps"]
+    classDef demo fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+    classDef real fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef db fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef out fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class S demo
+    class M real
+    class P db
+    class Q,V out
+```
+
+[Database setup](sql/README.md) · [Published query maps and charts](#parcel-queries-and-results)
 
 ## Study Area
 
