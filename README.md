@@ -56,7 +56,260 @@ The mini-world represents agricultural water monitoring in the Harran Plain. Eac
 
 The course demonstration uses synthetic parcel geometries, ETa values and irrigation records, alongside real catalogue metadata for three Landsat 8/9 scenes.
 
-[Open the ER diagram for table relationships](diagrams/01_ER_Diagram.md) · [Open the class diagram for entities and attributes](diagrams/02_Class_Diagram.md)
+<details>
+<summary><strong>ER diagram · How the tables connect</strong></summary>
+
+Start at **Agricultural Parcel** and follow its links to management units, environmental observations and irrigation events. PK and FK identify the keys that make the SQL joins possible.
+
+```mermaid
+erDiagram
+    WATER_MANAGEMENT_UNIT ||--o{ AGRICULTURAL_PARCEL : contains
+    AGRICULTURAL_PARCEL ||--o{ PARCEL_CROP : has
+    CROP ||--o{ PARCEL_CROP : cultivated_as
+    AGRICULTURAL_PARCEL ||--o{ ENVIRONMENTAL_OBSERVATION : has
+    SATELLITE_ACQUISITION ||--o{ ENVIRONMENTAL_OBSERVATION : provides
+    METEOROLOGICAL_STATION ||--o{ METEOROLOGICAL_OBSERVATION : records
+    AGRICULTURAL_PARCEL ||--o{ IRRIGATION_EVENT : receives
+
+    WATER_MANAGEMENT_UNIT {
+        int unit_id PK
+        string unit_code UK
+        string unit_name
+        geometry geom
+        string data_origin
+        string source_reference
+    }
+
+    AGRICULTURAL_PARCEL {
+        int parcel_id PK
+        int unit_id FK
+        string parcel_code UK
+        geometry geom
+        float area_m2
+        string data_origin
+        string source_reference
+    }
+
+    CROP {
+        int crop_id PK
+        string crop_code UK
+        string crop_name
+        string data_origin
+        string source_reference
+    }
+
+    PARCEL_CROP {
+        int parcel_crop_id PK
+        int parcel_id FK
+        int crop_id FK
+        date start_date
+        date end_date
+        string data_origin
+        string source_reference
+    }
+
+    SATELLITE_ACQUISITION {
+        int acquisition_id PK
+        string product_id UK
+        string satellite
+        string sensor
+        date acquisition_date
+        string processing_level
+        float cloud_cover_pct
+        string data_origin
+        string source_reference
+    }
+
+    ENVIRONMENTAL_OBSERVATION {
+        int observation_id PK
+        int parcel_id FK
+        int acquisition_id FK
+        float eta_mm_day
+        float ndvi
+        float lst_c
+        int valid_pixel_count
+        string quality_flag
+        string processing_method
+        boolean synthetic_inputs
+        string data_origin
+        string source_reference
+    }
+
+    METEOROLOGICAL_STATION {
+        int station_id PK
+        string station_code UK
+        string station_name
+        string location_type
+        geometry geom
+        string data_origin
+        string source_reference
+    }
+
+    METEOROLOGICAL_OBSERVATION {
+        int meteo_id PK
+        int station_id FK
+        date observation_date
+        float air_temperature_c
+        float relative_humidity_pct
+        float wind_speed_m_s
+        float precipitation_mm
+        float solar_radiation_mj_m2_day
+        string quality_flag
+        string data_origin
+        string source_reference
+    }
+
+    IRRIGATION_EVENT {
+        int irrigation_id PK
+        int parcel_id FK
+        date event_date
+        float water_volume_m3
+        string irrigation_method
+        string data_origin
+        string source_reference
+    }
+
+    style WATER_MANAGEMENT_UNIT fill:#142E36,stroke:#00D4E8,color:#E5FBFF,stroke-width:2px
+    style AGRICULTURAL_PARCEL fill:#142E36,stroke:#00D4E8,color:#E5FBFF,stroke-width:2px
+    style CROP fill:#193326,stroke:#52E08C,color:#E8FFF0,stroke-width:2px
+    style PARCEL_CROP fill:#193326,stroke:#52E08C,color:#E8FFF0,stroke-width:2px
+    style SATELLITE_ACQUISITION fill:#2D2140,stroke:#B780FF,color:#F3E9FF,stroke-width:2px
+    style ENVIRONMENTAL_OBSERVATION fill:#2D2140,stroke:#B780FF,color:#F3E9FF,stroke-width:2px
+    style METEOROLOGICAL_STATION fill:#192B43,stroke:#53A5FF,color:#E9F3FF,stroke-width:2px
+    style METEOROLOGICAL_OBSERVATION fill:#192B43,stroke:#53A5FF,color:#E9F3FF,stroke-width:2px
+    style IRRIGATION_EVENT fill:#3A2A1B,stroke:#FFAE52,color:#FFF2E2,stroke-width:2px
+```
+
+[Full diagram notes](diagrams/01_ER_Diagram.md)
+
+</details>
+
+<details>
+<summary><strong>Class diagram · What each entity stores</strong></summary>
+
+Use this view to see the attributes of parcels, satellite acquisitions, environmental observations and the other entities.
+
+```mermaid
+classDiagram
+    class WaterManagementUnit {
+        +int unitId
+        +String unitCode
+        +String unitName
+        +Geometry geom
+        +summariseETa(date)
+    }
+
+    class AgriculturalParcel {
+        +int parcelId
+        +String parcelCode
+        +Geometry geom
+        +float areaM2
+        +calculateArea()
+        +getObservationHistory(startDate, endDate)
+    }
+
+    class Crop {
+        +int cropId
+        +String cropCode
+        +String cropName
+    }
+
+    class ParcelCrop {
+        +int parcelCropId
+        +Date startDate
+        +Date endDate
+        +validatePeriod()
+    }
+
+    class SatelliteAcquisition {
+        +int acquisitionId
+        +String productId
+        +String satellite
+        +Date acquisitionDate
+        +float cloudCoverPct
+        +validateMetadata()
+    }
+
+    class EnvironmentalObservation {
+        +int observationId
+        +float etaMmDay
+        +float ndvi
+        +float lstC
+        +int validPixelCount
+        +String qualityFlag
+        +String dataOrigin
+        +boolean syntheticInputs
+        +validateValues()
+        +isUsable()
+    }
+
+    class MeteorologicalStation {
+        +int stationId
+        +String stationCode
+        +String locationType
+        +Geometry geom
+        +getDailyObservations(startDate, endDate)
+    }
+
+    class MeteorologicalObservation {
+        +int meteoId
+        +Date observationDate
+        +float airTemperatureC
+        +float relativeHumidityPct
+        +float windSpeedMS
+        +float precipitationMm
+        +float solarRadiationMjM2Day
+        +String qualityFlag
+        +validateValues()
+    }
+
+    class IrrigationEvent {
+        +int irrigationId
+        +Date eventDate
+        +float waterVolumeM3
+        +String irrigationMethod
+        +String dataOrigin
+        +validateVolume()
+    }
+
+    class WaterAnalysisService {
+        +getParcelHistory(parcelId, startDate, endDate)
+        +compareUnits(acquisitionDate)
+        +findHighETaParcels(acquisitionDate, threshold)
+        +findNearbyParcels(stationId, distanceM)
+        +summariseIrrigation(startDate, endDate)
+    }
+
+    WaterManagementUnit "1" -- "0..*" AgriculturalParcel : contains
+    AgriculturalParcel "1" -- "0..*" ParcelCrop : has
+    Crop "1" -- "0..*" ParcelCrop : identifies
+    AgriculturalParcel "1" -- "0..*" EnvironmentalObservation : has
+    SatelliteAcquisition "1" -- "0..*" EnvironmentalObservation : provides
+    MeteorologicalStation "1" -- "0..*" MeteorologicalObservation : records
+    AgriculturalParcel "1" -- "0..*" IrrigationEvent : receives
+
+    WaterAnalysisService ..> AgriculturalParcel : queries
+    WaterAnalysisService ..> WaterManagementUnit : compares
+    WaterAnalysisService ..> EnvironmentalObservation : analyses
+    WaterAnalysisService ..> MeteorologicalStation : uses locations
+    WaterAnalysisService ..> MeteorologicalObservation : retrieves
+    WaterAnalysisService ..> IrrigationEvent : summarises
+
+    style WaterManagementUnit fill:#142E36,stroke:#00D4E8,color:#E5FBFF,stroke-width:2px
+    style AgriculturalParcel fill:#142E36,stroke:#00D4E8,color:#E5FBFF,stroke-width:2px
+    style Crop fill:#193326,stroke:#52E08C,color:#E8FFF0,stroke-width:2px
+    style ParcelCrop fill:#193326,stroke:#52E08C,color:#E8FFF0,stroke-width:2px
+    style SatelliteAcquisition fill:#2D2140,stroke:#B780FF,color:#F3E9FF,stroke-width:2px
+    style EnvironmentalObservation fill:#2D2140,stroke:#B780FF,color:#F3E9FF,stroke-width:2px
+    style MeteorologicalStation fill:#192B43,stroke:#53A5FF,color:#E9F3FF,stroke-width:2px
+    style MeteorologicalObservation fill:#192B43,stroke:#53A5FF,color:#E9F3FF,stroke-width:2px
+    style IrrigationEvent fill:#3A2A1B,stroke:#FFAE52,color:#FFF2E2,stroke-width:2px
+    style WaterAnalysisService fill:#3B2039,stroke:#FF70C5,color:#FFE8F7,stroke-width:3px
+```
+
+[Full diagram notes](diagrams/02_Class_Diagram.md)
+
+</details>
 
 ## Actors and Users
 
@@ -69,7 +322,64 @@ The course demonstration uses synthetic parcel geometries, ETa values and irriga
 | Database administrator | Maintains tables, relationships, data integrity and access. |
 | Farmer | May view information for an authorised parcel in the conceptual design. |
 
-[Open the use-case diagram to see what each actor does](diagrams/03_Use_Case_Diagram.md)
+<details>
+<summary><strong>Use-case diagram · What each user can do</strong></summary>
+
+Follow the links from each actor to the actions they perform, such as importing data, querying parcel history or comparing management units.
+
+```mermaid
+flowchart TB
+    GIS["GIS and Remote-Sensing Specialist"]
+    ENG["Agricultural Engineer"]
+    RES["Researcher"]
+    WM["Water-Management Specialist"]
+    DBA["Database Administrator"]
+    FARM["Farmer"]
+
+    subgraph SYSTEM["Agricultural Water-Management Decision-Support System"]
+        direction TB
+        UC01(["UC-01: Import parcel geometries"])
+        UC02(["UC-02: Register satellite acquisitions and derived observations"])
+        UC03(["UC-03: Query parcel history by date range"])
+        UC04(["UC-04: Compare management units"])
+        UC05(["UC-05: Identify parcels above an ETa threshold"])
+        UC06(["UC-06: Review irrigation events"])
+        UC07(["UC-07: Examine meteorological conditions"])
+        UC08(["UC-08: Maintain database integrity"])
+        UC09(["UC-09: View authorised parcel information"])
+    end
+
+    GIS --- UC01
+    GIS --- UC02
+    ENG --- UC03
+    ENG --- UC05
+    ENG --- UC07
+    RES --- UC03
+    RES --- UC07
+    WM --- UC04
+    WM --- UC06
+    DBA --- UC08
+    FARM --- UC09
+
+    classDef actor fill:#192B3C,stroke:#619FCB,color:#E1EDF7,stroke-width:1.5px;
+    classDef data fill:#30263F,stroke:#AA86CF,color:#EEE4FA,stroke-width:1.5px;
+    classDef analysis fill:#20372F,stroke:#72B69B,color:#E0F2E9,stroke-width:1.5px;
+    classDef admin fill:#3C3022,stroke:#CCA66D,color:#F4E8D5,stroke-width:1.5px;
+    classDef farmer fill:#3B2633,stroke:#C68DA9,color:#F6E2EC,stroke-width:1.5px;
+
+    class GIS,ENG,RES,WM,DBA,FARM actor;
+    class UC01,UC02 data;
+    class UC03,UC04,UC05,UC06,UC07 analysis;
+    class UC08 admin;
+    class UC09 farmer;
+
+    style SYSTEM fill:#111820,stroke:#465465,color:#C6D2DF,stroke-width:1px;
+    linkStyle default stroke:#718399,stroke-width:1px;
+```
+
+[Full diagram notes](diagrams/03_Use_Case_Diagram.md)
+
+</details>
 
 ## Stakeholders
 
@@ -80,7 +390,7 @@ Farmers and water user associations can use parcel summaries and management-unit
 - [Mini-world, actors and stakeholders](docs/06_Mini_World_and_Stakeholders.md)
 - [Requirements Part I](docs/05_Requirements_Part_I.md) · Functional, data and non-functional requirements
 - [Requirements Part II](docs/07_Requirements_Part_II.md) · Business rules, five demonstration queries and acceptance criteria
-- [ER diagram](diagrams/01_ER_Diagram.md) · [Class diagram](diagrams/02_Class_Diagram.md) · [Use-case diagram](diagrams/03_Use_Case_Diagram.md) · [Sequence diagram](diagrams/04_Sequence_Diagram.md)
+- Diagram panels appear under [Mini-World](#mini-world), [Actors and Users](#actors-and-users) and [Parcel Queries and Results](#parcel-queries-and-results).
 
 ## Project Objectives
 - Monitor agricultural water consumption.
@@ -121,7 +431,67 @@ Select a dataset below to view its parcel map, SQL, result table and charts.
 
 ### Five Demonstration Queries
 
-[Open the sequence diagram for Q-01, the parcel-history query](diagrams/04_Sequence_Diagram.md)
+<details>
+<summary><strong>Sequence diagram · What happens when Q-01 runs</strong></summary>
+
+Follow the parcel-history request from the user through input validation and the database query to the returned observations.
+
+```mermaid
+sequenceDiagram
+    actor User as Agricultural Engineer / Researcher
+    participant Entry as Query Entry Point
+    participant Service as WaterAnalysisService
+    participant DB as PostgreSQL / PostGIS
+
+    rect rgb(24, 53, 88)
+        User->>Entry: Enter parcel code and date range
+        Entry->>Service: Request parcel observation history
+        Service->>Service: Validate required inputs and date order
+    end
+
+    alt Invalid input
+        rect rgb(91, 30, 65)
+            Service-->>Entry: Return validation message
+            Entry-->>User: Explain required correction
+        end
+    else Valid input
+        rect rgb(60, 32, 100)
+            Service->>DB: Find parcel using its unique code
+            DB-->>Service: Return parcel identifier or no match
+        end
+
+        alt Parcel not found
+            rect rgb(91, 30, 65)
+                Service-->>Entry: Return parcel-not-found message
+                Entry-->>User: Display parcel-not-found message
+            end
+        else Parcel found
+            rect rgb(15, 76, 79)
+                Service->>DB: Join observations and acquisitions
+                Service->>DB: Filter by parcel, date range and quality
+                Service->>DB: Order results by acquisition date
+                DB-->>Service: Return matching records
+            end
+
+            alt No qualifying observations
+                rect rgb(86, 58, 24)
+                    Service-->>Entry: Return empty result with explanation
+                    Entry-->>User: Display no qualifying observations
+                end
+            else Qualifying observations found
+                rect rgb(24, 78, 55)
+                    Service->>Service: Format values, units, quality and provenance
+                    Service-->>Entry: Return chronological observation history
+                    Entry-->>User: Present table or query result
+                end
+            end
+        end
+    end
+```
+
+[Full diagram notes](diagrams/04_Sequence_Diagram.md)
+
+</details>
 
 | Query | What it does | Demo result |
 |---|---|---|
