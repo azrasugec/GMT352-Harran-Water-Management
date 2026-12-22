@@ -396,6 +396,43 @@ Farmers and water user associations can use parcel summaries and management-unit
 | 5 | Measure area and proximity using real geometries. | R-01–R-05 use Ministry data for area, distance and buffer intersection calculations in EPSG:32637. |
 | 6 | Show spatial query results in QGIS. | The maps show the 58 synthetic parcels above the ETa threshold and 61.98 ha of Ministry geometry inside the 1 km buffer. |
 
+<details>
+<summary><strong>Functional Requirements · FR-01 to FR-08</strong></summary>
+
+#### FR-01 – Parcel Management
+
+The system shall store agricultural parcel geometries and non-identifying parcel codes.
+
+#### FR-02 – Water-Management Units
+
+The system shall associate each agricultural parcel with an appropriate water-management unit.
+
+#### FR-03 – Satellite Acquisition Management
+
+The system shall store information about Landsat 8/9 acquisitions, including satellite, sensor, acquisition date, product identifier and processing level.
+
+#### FR-04 – Evapotranspiration Observations
+
+The system shall store SEBAL-derived actual evapotranspiration observations associated with parcels and satellite acquisitions.
+
+#### FR-05 – Environmental Indicators
+
+The system shall store relevant environmental indicators such as NDVI and land-surface temperature.
+
+#### FR-06 – Meteorological Observations
+
+The system shall store meteorological observations required for evapotranspiration analysis.
+
+#### FR-07 – Irrigation Records
+
+The system shall store artificial or permitted irrigation and water-supply records associated with parcels or management units.
+
+#### FR-08 – Data Provenance
+
+The system shall record whether data are observed, derived or synthetic.
+
+</details>
+
 ### Business Rules and Acceptance Criteria
 
 A **business rule (BR)** defines what the system must enforce. An **acceptance criterion (AC)** states how to check that the system meets a requirement.
