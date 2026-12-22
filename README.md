@@ -78,5 +78,17 @@ Farmers and water user associations can use parcel summaries and management-unit
 - 22 December: Database implementation and spatial queries.
 - 27 December: Final report.
 
+## Five Demonstration Queries
+
+| Query | What it does | Demo result |
+|---|---|---|
+| Q-01 · Parcel observation history | Retrieves valid ETa, NDVI and surface temperature for parcel `SYN-002` over a date range. | 2 observations, on 15 and 23 July 2025 |
+| Q-02 · Management-unit comparison | Computes area-weighted mean ETa from valid parcel observations on 15 July 2025 and reports the represented area. | 190 management-unit results |
+| Q-03 · ETa threshold | Selects parcels with valid ETa above 5.5 mm/day on 15 July 2025 and returns their geometries for QGIS. | 58 parcels |
+| Q-04 · Meteorological proximity | Uses `ST_DWithin` to find parcels within 750 m of the demo meteorological point and reports their distances. | 4 parcels, nearest at 99.20 m |
+| Q-05 · Irrigation totals | Sums July 2025 irrigation volume by parcel and data provenance. | 200 parcel totals |
+
+These results use the synthetic demonstration records. See [the five SQL queries](sql/03_queries.sql) and [the QGIS view](sql/05_qgis_view.sql).
+
 ## Project Status
 The Stage 3 PostGIS schema, demo dataset, Landsat metadata import and five SQL queries are available in the [database implementation guide](sql/README.md).
