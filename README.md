@@ -387,6 +387,282 @@ Farmers and water user associations can use parcel summaries and management-unit
 
 ## Requirements and Diagrams
 
+| Category | Main requirements |
+|---|---|
+| Functional | Store parcel and observation records, query them by location and date, compare management units, and identify parcels above an ETa threshold. |
+| Data | Use primary and foreign keys, document the coordinate system and units, distinguish real and synthetic records, and integrate at least one real dataset. |
+| Non-functional | Preserve data integrity and privacy, document reproducible scripts, and support PostGIS and QGIS. |
+| Acceptance | Provide at least 200 synthetic records per table, run five demonstration queries, and display at least one spatial result in QGIS. |
+
+<details>
+<summary><strong>Functional requirements · FR-01 to FR-15</strong></summary>
+
+Functional requirements describe what the system must do.
+
+#### FR-01 – Parcel Management
+
+The system shall store agricultural parcel geometries and non-identifying parcel codes.
+
+#### FR-02 – Water-Management Units
+
+The system shall associate each agricultural parcel with an appropriate water-management unit.
+
+#### FR-03 – Satellite Acquisition Management
+
+The system shall store information about Landsat 8/9 acquisitions, including satellite, sensor, acquisition date, product identifier and processing level.
+
+#### FR-04 – Evapotranspiration Observations
+
+The system shall store SEBAL-derived actual evapotranspiration observations associated with parcels and satellite acquisitions.
+
+#### FR-05 – Environmental Indicators
+
+The system shall store relevant environmental indicators such as NDVI and land-surface temperature.
+
+#### FR-06 – Meteorological Observations
+
+The system shall store meteorological observations required for evapotranspiration analysis.
+
+#### FR-07 – Irrigation Records
+
+The system shall store artificial or permitted irrigation and water-supply records associated with parcels or management units.
+
+#### FR-08 – Data Provenance
+
+The system shall record whether data are observed, derived or synthetic.
+
+#### FR-09 – Data-Quality Information
+
+The system shall store data-quality information, including cloud conditions or quality flags where applicable.
+
+#### FR-10 – Temporal Queries
+
+The system shall allow observations to be queried by date or date range.
+
+#### FR-11 – Spatial Queries
+
+The system shall support spatial queries based on parcel geometry, management units and irrigation infrastructure.
+
+#### FR-12 – Parcel Comparison
+
+The system shall allow ETa, NDVI and land-surface-temperature values to be compared between parcels.
+
+#### FR-13 – Management-Unit Comparison
+
+The system shall calculate and compare summary statistics for water-management units.
+
+#### FR-14 – High-ETa Identification
+
+The system shall identify parcels with ETa values above a user-defined threshold.
+
+#### FR-15 – Historical Analysis
+
+The system shall support comparisons between different observation dates and years.
+
+</details>
+
+<details>
+<summary><strong>Data requirements · DR-01 to DR-10</strong></summary>
+
+#### DR-01
+
+Every entity shall have a unique primary key.
+
+#### DR-02
+
+Foreign keys shall be used to maintain relationships between database tables.
+
+#### DR-03
+
+Spatial geometries shall be stored using an appropriate and documented coordinate reference system.
+
+#### DR-04
+
+Observation records shall contain an observation date.
+
+#### DR-05
+
+Measurement values shall include their units.
+
+#### DR-06
+
+Real and artificial records shall be distinguishable through a data-source field.
+
+#### DR-07
+
+Missing observations shall be stored as null values rather than misleading numerical values.
+
+#### DR-08
+
+Restricted or personally identifiable information shall not be included in the public repository.
+
+#### DR-09
+
+The database implementation shall contain at least 200 artificial records per table in accordance with the course requirement.
+
+#### DR-10
+
+At least one real-life dataset shall be integrated into the database.
+
+</details>
+
+<details>
+<summary><strong>Non-functional requirements · NFR-01 to NFR-08</strong></summary>
+
+#### NFR-01 – Usability
+
+Table names, field names and query outputs shall be understandable and documented.
+
+#### NFR-02 – Data Integrity
+
+Primary keys, foreign keys, constraints and valid-value checks shall be used to reduce inconsistent records.
+
+#### NFR-03 – Reproducibility
+
+Database-creation scripts, artificial-data-generation scripts and queries shall be documented in the GitHub repository.
+
+#### NFR-04 – Privacy
+
+The public version of the database shall not contain personally identifiable or confidential information.
+
+#### NFR-05 – Transparency
+
+Synthetic, observed and derived records shall be clearly identified.
+
+#### NFR-06 – Maintainability
+
+The database design shall allow additional observation dates, parcels and management units to be added without redesigning the complete system.
+
+#### NFR-07 – Interoperability
+
+The system shall use commonly supported spatial-data formats and shall be compatible with PostgreSQL, PostGIS, Python and QGIS.
+
+#### NFR-08 – Performance
+
+The sample database shall return the required demonstration queries within a reasonable time.
+
+</details>
+
+<details>
+<summary><strong>Business rules · BR-01 to BR-13</strong></summary>
+
+#### BR-01 – Unique Identifiers
+
+Every table shall have a primary key that uniquely identifies each record.
+
+#### BR-02 – Parcel Membership
+
+Each agricultural parcel shall belong to exactly one water-management unit in the demonstration dataset.
+
+A water-management unit may contain zero or many parcels.
+
+#### BR-03 – Parcel Geometry
+
+Parcel geometries shall be valid polygons or multipolygons.
+
+Parcel areas shall be calculated in square metres using EPSG:32637. Areas may also be reported in hectares.
+
+#### BR-04 – Crop History
+
+A crop type may occur in many parcels.
+
+A parcel may have different crops during different cultivation periods. The Parcel_Crop table shall store the parcel, crop, start date and end date.
+
+The end date shall not precede the start date.
+
+#### BR-05 – Satellite Acquisitions
+
+Each satellite-acquisition record shall identify one Landsat scene using a unique product identifier.
+
+The satellite field shall distinguish Landsat 8 from Landsat 9.
+
+#### BR-06 – Environmental Observations
+
+Each environmental-observation record shall refer to one parcel and one satellite acquisition.
+
+A parcel and acquisition pair shall have at most one environmental-observation record in the initial implementation.
+
+ETa, NDVI and land-surface temperature shall represent parcel-level statistics derived from the same acquisition.
+
+#### BR-07 – Units
+
+Daily actual evapotranspiration shall be stored in mm/day.
+
+Land-surface temperature and air temperature shall be stored in degrees Celsius.
+
+NDVI shall be dimensionless and within the interval from -1 to 1.
+
+Irrigation volume shall be stored in cubic metres.
+
+#### BR-08 – Meteorological Observations
+
+Each meteorological observation shall refer to one station and one date.
+
+Each station and date pair shall be unique for daily observations.
+
+Gridded meteorological data, if used, shall be identified as gridded data rather than presented as measurements from a real station.
+
+#### BR-09 – Irrigation Events
+
+Each irrigation event shall refer to one parcel and include an event date and positive water volume.
+
+Several irrigation events may occur for the same parcel.
+
+#### BR-10 – Data Provenance
+
+Records shall distinguish observed, derived and synthetic data.
+
+A derived record based on synthetic inputs shall also be identifiable as synthetic.
+
+Source identifiers and processing information shall be recorded where relevant.
+
+#### BR-11 – Quality and Missing Data
+
+Missing measurements shall be stored as NULL.
+
+Cloud-affected or otherwise unreliable observations shall be flagged and excluded from default analytical summaries.
+
+The number of valid pixels used for parcel statistics shall be recorded where available.
+
+#### BR-12 – Scientific Interpretation
+
+ETa shall not be interpreted as irrigation-water application.
+
+High ETa alone shall not be used to classify a parcel as inefficient or water-stressed.
+
+Daily ETa observations from irregular satellite dates shall not be summed directly to claim seasonal consumption without a documented temporal-integration method.
+
+#### BR-13 – Demonstration Data
+
+Every implemented table shall contain at least 200 artificial records for the course demonstration.
+
+Synthetic stations, management units and satellite records shall not be presented as real features or actual acquisitions.
+
+At least one real-life dataset shall also be integrated.
+
+</details>
+
+<details>
+<summary><strong>Acceptance criteria · AC-01 to AC-12</strong></summary>
+
+| ID | Requirement | Acceptance Test |
+|---|---|---|
+| AC-01 | Relational database | All tables have primary keys and required foreign keys |
+| AC-02 | Valid spatial data | Parcel geometries pass geometry-validity checks |
+| AC-03 | Referential integrity | Inserting an invalid foreign key is rejected |
+| AC-04 | Crop history | A parcel can be linked to different crops in separate periods |
+| AC-05 | Observation uniqueness | Duplicate parcel-acquisition pairs are rejected |
+| AC-06 | Measurement validity | Invalid NDVI values and non-positive irrigation volumes are rejected |
+| AC-07 | Data provenance | Real, derived and synthetic records can be filtered |
+| AC-08 | Demonstration size | Every table contains at least 200 synthetic records |
+| AC-09 | Real-data integration | At least one documented real dataset is loaded and queried |
+| AC-10 | Working queries | All five demonstration queries execute and return interpretable results |
+| AC-11 | Spatial visualisation | At least one spatial-query result can be displayed in QGIS |
+| AC-12 | Documentation | Scripts, diagrams and data-source descriptions are available in the repository |
+
+</details>
+
+
 - [Mini-world, actors and stakeholders](docs/06_Mini_World_and_Stakeholders.md)
 - [Requirements Part I](docs/05_Requirements_Part_I.md) · Functional, data and non-functional requirements
 - [Requirements Part II](docs/07_Requirements_Part_II.md) · Business rules, five demonstration queries and acceptance criteria
