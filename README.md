@@ -30,6 +30,8 @@ The mini-world represents agricultural water monitoring in the Harran Plain. Eac
 
 The course demonstration uses synthetic parcel geometries, ETa values and irrigation records, alongside real catalogue metadata for three Landsat 8/9 scenes.
 
+[Open the ER diagram for table relationships](diagrams/01_ER_Diagram.md) · [Open the class diagram for entities and attributes](diagrams/02_Class_Diagram.md)
+
 ## Actors and Users
 
 | Actor | Role in the system |
@@ -40,6 +42,8 @@ The course demonstration uses synthetic parcel geometries, ETa values and irriga
 | Researcher | Queries historical observations and compares dates or areas. |
 | Database administrator | Maintains tables, relationships, data integrity and access. |
 | Farmer | May view information for an authorised parcel in the conceptual design. |
+
+[Open the use-case diagram to see what each actor does](diagrams/03_Use_Case_Diagram.md)
 
 ## Stakeholders
 
@@ -74,11 +78,13 @@ Farmers and water user associations can use parcel summaries and management-unit
 
 ## Project Schedule
 - 8 December: Problem definition and initial requirements.
-- 15 December: System requirements and design diagrams.
+- 15 December: [System requirements and design diagrams](#requirements-and-diagrams).
 - 22 December: Database implementation and spatial queries.
 - 27 December: Final report.
 
 ## Five Demonstration Queries
+
+[Open the sequence diagram for Q-01, the parcel-history query](diagrams/04_Sequence_Diagram.md)
 
 | Query | What it does | Demo result |
 |---|---|---|
