@@ -98,7 +98,7 @@ These results use the synthetic demonstration records. See [the five SQL queries
 
 ![Visual summary of the five PostGIS queries on synthetic demonstration data](outputs/Harran_Query_Results_Color_Charts.jpg)
 
-### Five geometry queries on Ministry data
+## Five geometry queries on Ministry data
 
 The supplied Harran layer contains a single dissolved MultiPolygon. Its polygon components were extracted for these queries. The component count refers to pieces of the dissolved geometry. The reference point at 39.031° E, 36.863° N is a selected analysis point.
 
@@ -111,6 +111,10 @@ The supplied Harran layer contains a single dissolved MultiPolygon. Its polygon 
 | R-05 · Coverage in a 1 km buffer | 61.98 ha of mapped geometry, covering 19.74% of the buffer |
 
 [SQL and execution instructions](sql/06_ministry_geometry_queries.sql). Results were computed on the supplied GeoPackage using GDAL's SQLite dialect. The Ministry layer supplies geometry for these five spatial queries. Parcel-level ETa and irrigation analyses require their respective measurements.
+
+![Charts showing the five Ministry geometry query results from pgAdmin](outputs/Harran_Ministry_Query_Results.jpg)
+
+[PostGIS and pgAdmin queries](sql/07_ministry_postgis_queries.sql). All five results were also reproduced in pgAdmin after importing the source layer through QGIS.
 
 ## Project Status
 The Stage 3 PostGIS schema, demo dataset, Landsat metadata import and five SQL queries are available in the [database implementation guide](sql/README.md).
