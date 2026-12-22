@@ -98,17 +98,19 @@ These results use the synthetic demonstration records. See [the five SQL queries
 
 ![Visual summary of the five PostGIS queries on synthetic demonstration data](outputs/Harran_Query_Results_Color_Charts.jpg)
 
-### Geometry query on Ministry data
+### Five geometry queries on Ministry data
 
-A separate geometry query on `FB_A0_DISSOLVE.gpkg` returned **one dissolved MultiPolygon with 7,434 polygon components** and a total mapped area of **1,681.86 km²** in EPSG:32637. The component count describes the dissolved geometry. Individual parcel identifiers and parcel-level ETa, irrigation and weather measurements are required to run the corresponding demonstration queries on observed data.
+The supplied Harran layer contains a single dissolved MultiPolygon. Its polygon components were extracted for these queries. The component count refers to pieces of the dissolved geometry. The reference point at 39.031° E, 36.863° N is a selected analysis point.
 
-```sql
-SELECT ST_NumGeometries(geom) AS polygon_components,
-       ROUND(ST_Area(geom) / 1000000.0, 2) AS area_km2
-FROM dissolved;
-```
+| Query | Result |
+|---|---|
+| R-01 · Count and mapped area | 7,434 components covering 1,681.86 km² |
+| R-02 · Size distribution | 1,468 below 1 ha, 1,109 from 1 to <5 ha, 1,826 from 5 to <20 ha, and 3,031 at least 20 ha |
+| R-03 · Five largest components | 638.71, 578.56, 563.34, 522.06 and 423.68 ha |
+| R-04 · Distance from the reference point | 4 components within 750 m. The nearest is 588.78 m away. |
+| R-05 · Coverage in a 1 km buffer | 61.98 ha of mapped geometry, covering 19.74% of the buffer |
 
-The geometry query was run on the source GeoPackage with GDAL's SQLite dialect.
+[SQL and execution instructions](sql/06_ministry_geometry_queries.sql). Results were computed on the supplied GeoPackage using GDAL's SQLite dialect. The Ministry layer supplies geometry for these five spatial queries. Parcel-level ETa and irrigation analyses require their respective measurements.
 
 ## Project Status
 The Stage 3 PostGIS schema, demo dataset, Landsat metadata import and five SQL queries are available in the [database implementation guide](sql/README.md).
