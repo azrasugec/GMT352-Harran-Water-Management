@@ -396,6 +396,18 @@ Farmers and water user associations can use parcel summaries and management-unit
 | 5 | Measure area and proximity using real geometries. | R-01–R-05 use Ministry data for area, distance and buffer intersection calculations in EPSG:32637. |
 | 6 | Show spatial query results in QGIS. | The maps show the 58 synthetic parcels above the ETa threshold and 61.98 ha of Ministry geometry inside the 1 km buffer. |
 
+### Business Rules and Acceptance Criteria
+
+A **business rule (BR)** defines what the system must enforce. An **acceptance criterion (AC)** states how to check that the system meets a requirement.
+
+| Business rule | Acceptance check |
+|---|---|
+| **BR-01/02 · Identifiers and parcel membership.** Every table has a unique primary key. Each demo parcel belongs to exactly one management unit. | **AC-01/03.** Inspect the primary and foreign keys. An insert referencing a nonexistent management unit must be rejected. |
+| **BR-03 · Valid parcel geometry.** Store valid polygonal geometry and use EPSG:32637 for metric area and distance calculations. | **AC-02.** Check the SRID and verify that `ST_IsValid` returns true for the stored geometries. |
+| **BR-06/07/09 · Observation and measurement rules.** Allow one environmental observation per parcel and scene. NDVI ranges from −1 to 1, and irrigation volume must be positive. | **AC-05/06.** Attempt a duplicate parcel–scene record, an out-of-range NDVI, and a non-positive irrigation volume. Each must be rejected. |
+| **BR-10/13 · Data provenance and demo records.** Distinguish observed, derived and synthetic data. Include at least 200 synthetic records per demo table and one documented real dataset. | **AC-07/08/09.** Filter by provenance, count the synthetic records per table, and query the imported Landsat catalogue records. |
+| **BR-11/12 · Quality and interpretation.** Store missing measurements as NULL, exclude unreliable observations from default summaries, and record ETa and irrigation volume separately. | **AC-10/11.** Run all five demo queries. Check that flagged records are excluded and that the Q-03 result can be displayed in QGIS. |
+
 [Requirements Part I](docs/05_Requirements_Part_I.md) · [Requirements Part II](docs/07_Requirements_Part_II.md)
 
 Open the diagram panels under [Mini-World](#mini-world), [Actors and Users](#actors-and-users) and [Parcel Queries and Results](#parcel-queries-and-results).
