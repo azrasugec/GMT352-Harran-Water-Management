@@ -79,3 +79,24 @@ Run `sql/05_qgis_view.sql` to recreate the `harran.high_eta_parcels` view.
 Add that view and `harran.agricultural_parcel` to QGIS. The
 [exported map](../outputs/Harran_Stage3_ETa_Map.pdf) shows the 58 synthetic
 parcels above the threshold out of 200 synthetic parcels.
+
+## Revised GIS decision-support portal
+
+The old synthetic grid and ministry-only analyses above are preserved. From the repository root (using **psql** because of the client-side copy command):
+
+```bash
+psql -d harran_water -f sql/01_schema.sql
+psql -d harran_water -f sql/02_demo_data.sql
+psql -d harran_water -f sql/04_import_landsat.sql
+psql -d harran_water -f sql/08_portal_demo.sql
+psql -d harran_water -f sql/09_portal_queries.sql
+psql -d harran_water -f sql/10_export_portal.sql
+```
+
+08 imports the selected source components from the committed CSV and adds MAP-* records; it does not remove SYN-* records. 09 installs the five views and prints example results. 10 exports them to portal/data.js. In pgAdmin use SQL 09 after running the loader in psql. In QGIS, load agricultural_parcel and filter parcel_code LIKE 'MAP-%'; join observations by parcel code using portal_q1 and select a date. A browser can open portal/index.html without a database or internet connection.
+
+The shipped snapshot was independently built by SQLite plus GDAL/GEOS using the same five view definitions (scripts/build_snapshot.py). Run with system Python and GDAL. The local PostGIS export is a reproducibility route, not a claim of a second PostGIS execution.
+
+### Static deployment
+
+The root index redirects to portal/. In the repository's Settings → Pages, choose Deploy from a branch, main, /(root), then Save. Expected URL: https://azrasugec.github.io/GMT352-Harran-Water-Management/portal/ . No server API or secret is necessary. Local fallback: open portal/index.html directly.

@@ -134,3 +134,7 @@ The main ethical goal is to support sustainable agricultural water management wi
 
 - Kişisel Verileri Koruma Kurumu. Kişisel Veriler.  
   https://www.kvkk.gov.tr/Icerik/2050/Kisisel-Veriler
+
+## Revised public prototype
+
+Only 200 anonymous derived components from the user-supplied, Ministry-attributed dissolved geometry are included, with no source attributes or owner identities. Raw GeoPackage is not redistributed. The supplied source's original license and redistribution terms were not independently confirmed; the student should verify permission before wider distribution or operational use. Anonymous codes and synthetic labels do not identify farmers. No actual imagery, private meteorology, real irrigation records or access credentials are published. The portal explicitly identifies the mock reference point, fictional units, and synthetic measurements; users must not use its results for actual irrigation decisions.

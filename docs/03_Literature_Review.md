@@ -81,3 +81,7 @@ Instead, the article will be used as a scientific basis for designing the databa
 The selected article shows that satellite-derived evapotranspiration information becomes more useful for irrigation management when it is integrated with water-supply, crop-demand and spatial-location information.
 
 Therefore, the proposed database will not store SEBAL outputs as isolated raster results. It will connect evapotranspiration observations with agricultural parcels, satellite acquisitions, meteorological observations, water-management units and irrigation records.
+
+## Revision: public GIS decision support
+
+The article's emphasis on management-area comparisons and water-supply context is reflected in P-02 (area-weighted ETa) and P-05 (irrigation totals). P-01 and P-03 provide public-facing historical and thematic views. P-04 demonstrates spatial proximity, not proximity to a verified water source. The article's bibliographic record explicitly lists Scopus indexing: [Akdeniz University AVESIS](https://avesis.akdeniz.edu.tr/yayin/41f31d54-2629-49b5-b662-b8264f400a2c/using-satellite-remote-sensing-to-assess-irrigation-performance-in-water-user-associations-in-the-lower-gediz-basin-turkey). The portal values are synthetic and do not reproduce the article's SEBAL measurements.

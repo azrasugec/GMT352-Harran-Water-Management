@@ -95,6 +95,20 @@ classDiagram
         +summariseIrrigation(startDate, endDate)
     }
 
+    class GISDashboard {
+        +selectParcel(code)
+        +selectDate(date)
+        +filterThreshold(value)
+        +filterRadius(metres)
+        +downloadCSV()
+    }
+    class PublishedSnapshot {
+        +parcelGeometry
+        +queryResults
+    }
+    GISDashboard ..> PublishedSnapshot : reads
+    WaterAnalysisService ..> PublishedSnapshot : prepares
+
     WaterManagementUnit "1" -- "0..*" AgriculturalParcel : contains
     AgriculturalParcel "1" -- "0..*" ParcelCrop : has
     Crop "1" -- "0..*" ParcelCrop : identifies
@@ -144,7 +158,7 @@ classDiagram
 - MeteorologicalStation represents a physical station or a clearly identified gridded-data location.
 - MeteorologicalObservation stores daily meteorological information.
 - IrrigationEvent represents a parcel-based irrigation record.
-- WaterAnalysisService represents the analysis functions implemented through SQL and Python.
+- WaterAnalysisService represents the analysis functions implemented through SQL and the offline reference execution. GISDashboard reads a static snapshot in the browser; it does not connect directly to the database.
 
 ## Multiplicity
 

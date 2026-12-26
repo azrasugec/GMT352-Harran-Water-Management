@@ -65,3 +65,7 @@ The proposed system will not replace the official national monitoring of SDG ind
 
 - United Nations Statistics Division. SDG Indicators Metadata Repository.  
   https://unstats.un.org/sdgs/metadata/
+
+## Revised dashboard implementation
+
+The portal presents the spatial ETa distribution and area-weighted daily ETa, along with separately labelled example water volumes. The current synthetic quantities demonstrate how an eventual evidence pipeline might contribute to SDG 6.4.1 and 6.4.2; they are not measurements of either indicator and cannot be interpreted as real water-use efficiency or water stress.

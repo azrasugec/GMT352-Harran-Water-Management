@@ -167,3 +167,7 @@ The synthetic_inputs field identifies environmental estimates based partly or en
 - Missing measurements are stored as NULL.
 - Product identifiers assigned to synthetic acquisitions must be clearly marked as synthetic.
 - Synthetic crop entries, stations and management units are demonstration records and do not represent verified real-world features.
+
+## Portal realization
+
+The revised portal reuses all nine entities without changing cardinalities. The 200 selected source-derived component geometries are loaded as MAP-* parcel records; four synthetic management groups use MAP-U* codes. EnvironmentalObservations connect to three simulated acquisition records; the original real catalogue records remain separate. Portal views P-01–P-05 are derived query outputs, not extra entities. No user/owner table is required for anonymous read-only access.

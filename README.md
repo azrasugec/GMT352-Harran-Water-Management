@@ -1,65 +1,86 @@
-# GIS-Based Agricultural Water Management Decision Support System for the Harran Plain
+# Harran Plain | GIS Agricultural Water Management
 
-[Study area](#study-area) · [Mini-world](#mini-world) · [Actors and users](#actors-and-users) · [Requirements and diagrams](#requirements-and-diagrams) · [Query results](#parcel-queries-and-results)
+**GMT 352 · Hacettepe University · Geomatics Engineering · Azra Sugeç (2220674062)**  
+Instructor: Dr. Berk Anbaroğlu
 
-| Database | Synthetic demonstration | Ministry geometry analysis |
-| :---: | :---: | :---: |
-| **9** PostGIS tables | **200** example parcels · **5** queries | **7,434** polygon components · **5** queries |
+[![Open GIS decision support](https://img.shields.io/badge/OPEN-GIS%20DECISION%20SUPPORT-176D58?style=for-the-badge)](https://azrasugec.github.io/GMT352-Harran-Water-Management/portal/) [![Final report](https://img.shields.io/badge/READ-FINAL%20REPORT-286A88?style=for-the-badge)](docs/Final_Report.md)
 
-## Course Information
-- University: Hacettepe University
-- Department: Geomatics Engineering
-- Course: GMT 352 – Geographical Information Systems
-- Instructor: Dr. Berk Anbaroğlu
-- Student: Azra Sugeç
-- Student ID: 2220674062
+[Study area](#study-area) · [Mini-world](#mini-world) · [Requirements](#requirements) · [Design diagrams](#design-diagrams) · [Portal queries](#portal-queries) · [Previous results](#previous-database-demonstrations-stage-3)
 
-## Project Overview
-This project aims to design and develop a GIS-based decision support system for agricultural water management in the Harran Plain, Türkiye.
+| Source-derived example geometry | Observation history | Data model | GIS analysis |
+| :---: | :---: | :---: | :---: |
+| **200** components · 2,983.84 ha | **600** synthetic observations · 3 dates | **9** entities | **5** portal queries |
 
-The proposed system will integrate Landsat 8/9 satellite observations, evapotranspiration estimates, meteorological data and agricultural parcel information into a spatial database.
+## Project overview
 
-## Data and Analysis Workflow
+A read-only GIS decision-support prototype for farmers, agricultural engineers, water managers and other interested users in the Harran Plain. Select a field and date, view ETa, NDVI and surface temperature, explore thematic layers and query results, compare management units and review applied irrigation records.
 
-```mermaid
-flowchart LR
-    S["Synthetic demo records"] --> P["PostGIS spatial queries"]
-    M["Ministry parcel geometries"] --> P
-    P --> Q["SQL result tables"]
-    P --> V["QGIS maps"]
-    classDef demo fill:#ede9fe,stroke:#7c3aed,color:#2e1065
-    classDef real fill:#cffafe,stroke:#0891b2,color:#164e63
-    classDef db fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef out fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class S demo
-    class M real
-    class P db
-    class Q,V out
-```
+![GIS decision-support analysis: real source geometry with illustrative ETa](outputs/Harran_Portal_Summary.jpg)
 
-[Database setup](sql/README.md) · [Published query maps and charts](#parcel-queries-and-results)
+**Real geometry, synthetic measurements.** Source-derived components are not verified cadastral parcel IDs. All portal ETa, NDVI, temperature, crops, weather, irrigation and grouping values are illustrative; ETa is not calculated from SEBAL here. No actual irrigation recommendation is made. The online portal reads a static SQL-shaped snapshot, not a live database.
 
-## Study Area
+If GitHub Pages is not enabled yet, download the repository and open `portal/index.html` directly. See [deployment and execution](sql/README.md).
 
-The project focuses on the Harran Plain in Şanlıurfa, Türkiye. Parcel polygons and meteorological points are stored in **WGS 84 / UTM zone 37N (EPSG:32637)** for area and distance calculations.
+## Study area
 
-![Harran Plain centered on Harran, with Ministry-supplied agricultural parcel boundaries](outputs/Harran_Parcel_Boundaries.jpg)
+Harran Plain, Şanlıurfa, Türkiye. Spatial calculations use WGS 84 / UTM 37N (EPSG:32637). The supplied dissolved GPKG contains 7,434 components. The new prototype uses 200 valid components, selected near 38.99° E, 36.82° N, with source areas 2–30 ha. Selection is reproducible in [select_parcels.py](scripts/select_parcels.py). Raw GPKG and ownership attributes are not published; source sharing terms should be verified.
 
-The blue outlines show the Ministry-supplied dissolved parcel geometry from `FB_A0_DISSOLVE.gpkg` over OpenStreetMap. This map shows the study area's parcel geometry. The ETa threshold map linked below illustrates the synthetic database demonstration.
+![Harran source geometry overview](outputs/Harran_Parcel_Boundaries.jpg)
 
-- [Open the study area map, zoomed to the Harran Plain](https://www.openstreetmap.org/#map=12/36.8057/38.9516) · © OpenStreetMap contributors
-- [Download the QGIS map of the ETa threshold query](https://raw.githubusercontent.com/azrasugec/GMT352-Harran-Water-Management/main/outputs/Harran_Stage3_ETa_Map.pdf) · 58 selected parcels out of 200 synthetic demo geometries
+## Mini-world
 
-## Mini-World
+Each example parcel belongs to one example water-management unit. Crop history, satellite acquisition, environmental observations and irrigation events connect to the parcel, while meteorological stations and records supply spatial and temporal context. The revised portal uses four illustrative units, three simulated acquisition dates and an illustrative reference point. The nine-table database also retains the previous synthetic dataset and three real Landsat catalogue records.
 
-The mini-world represents agricultural water monitoring in the Harran Plain. Each agricultural parcel belongs to one water-management unit. A parcel can have crop records, environmental observations and irrigation events on different dates. Environmental observations link the parcel to a Landsat scene, while meteorological observations are recorded by location and date. These relationships let users query parcel history, compare management units and identify parcels above an ETa threshold.
+| Actor | Role |
+|---|---|
+| Farmer / visitor | Inspect anonymous parcels and ETa trends on the map |
+| Agricultural engineer | Investigate NDVI, temperature, ETa and irrigation records |
+| Water manager | Compare units and threshold results |
+| GIS / remote sensing specialist | Validate source geometries, prepare satellite-derived products |
+| Researcher | Compare dates, export results |
+| Database administrator | Maintain database and publish query snapshot |
 
-The course demonstration uses synthetic parcel geometries, ETa values and irrigation records, alongside real catalogue metadata for three Landsat 8/9 scenes.
+[Mini-world and stakeholders](docs/06_Mini_World_and_Stakeholders.md) · [Problem definition](docs/01_Problem_Definition.md) · [Legal and ethical aspects](docs/04_Legal_and_Ethical_Aspects.md)
+
+## Requirements
 
 <details>
-<summary><strong>ER diagram · How the tables connect</strong></summary>
+<summary><strong>Functional requirements · FR-01 to FR-09</strong></summary>
 
-Start at **Agricultural Parcel** and follow its links to management units, environmental observations and irrigation events. PK and FK identify the keys that make the SQL joins possible.
+| ID | Requirement |
+|---|---|
+| FR-01 | Store agricultural parcel geometries and non-identifying codes |
+| FR-02 | Associate each parcel with a water-management unit |
+| FR-03 | Store Landsat 8/9 acquisition metadata |
+| FR-04 | Store parcel-linked ETa observations; future inputs may be SEBAL-derived |
+| FR-05 | Store NDVI and land-surface temperature |
+| FR-06 | Store meteorological observations |
+| FR-07 | Store synthetic or permitted irrigation records |
+| FR-08 | Distinguish observed, derived and synthetic provenance |
+| FR-09 | Interactive read-only GIS map, parcel and date selection, five query results and CSV export |
+
+</details>
+
+<details>
+<summary><strong>Business rules and acceptance criteria</strong></summary>
+
+| Rule | Acceptance check |
+|---|---|
+| Unique identifiers; one unit per parcel | PK/FK and invalid-record checks |
+| Valid EPSG:32637 geometry | 200 valid selected components; area/distance checks |
+| Unique parcel/date observation and quality flags | 600 rows, 190 valid per date; missing excluded |
+| Provenance separated | Real geometry / synthetic observations labelled |
+| ETa not irrigation requirement | Independent threshold and volume displays |
+| Anonymous read-only access | No private owner data or credentials |
+
+[Full FRs and NFRs](docs/05_Requirements_Part_I.md) · [BRs, ACs and use cases](docs/07_Requirements_Part_II.md)
+
+</details>
+
+## Design diagrams
+
+<details>
+<summary><strong>ER diagram · nine related entities</strong></summary>
 
 ```mermaid
 erDiagram
@@ -185,9 +206,7 @@ erDiagram
 </details>
 
 <details>
-<summary><strong>Class diagram · What each entity stores</strong></summary>
-
-Use this view to see the attributes of parcels, satellite acquisitions, environmental observations and the other entities.
+<summary><strong>Class diagram · domain and dashboard</strong></summary>
 
 ```mermaid
 classDiagram
@@ -280,6 +299,20 @@ classDiagram
         +summariseIrrigation(startDate, endDate)
     }
 
+    class GISDashboard {
+        +selectParcel(code)
+        +selectDate(date)
+        +filterThreshold(value)
+        +filterRadius(metres)
+        +downloadCSV()
+    }
+    class PublishedSnapshot {
+        +parcelGeometry
+        +queryResults
+    }
+    GISDashboard ..> PublishedSnapshot : reads
+    WaterAnalysisService ..> PublishedSnapshot : prepares
+
     WaterManagementUnit "1" -- "0..*" AgriculturalParcel : contains
     AgriculturalParcel "1" -- "0..*" ParcelCrop : has
     Crop "1" -- "0..*" ParcelCrop : identifies
@@ -311,171 +344,109 @@ classDiagram
 
 </details>
 
-## Actors and Users
-
-| Actor | Role in the system |
-|---|---|
-| Water-management specialist | Compares management units and identifies parcels above an ETa threshold. |
-| Agricultural engineer | Reviews crop conditions, ETa, NDVI, surface temperature and meteorological observations. |
-| GIS and remote-sensing specialist | Imports geometries and scene records, checks data quality and prepares maps. |
-| Researcher | Queries historical observations and compares dates or areas. |
-| Database administrator | Maintains tables, relationships, data integrity and access. |
-| Farmer | May view information for an authorised parcel in the conceptual design. |
-
 <details>
-<summary><strong>Use-case diagram · What each user can do</strong></summary>
-
-Follow the links from each actor to the actions they perform, such as importing data, querying parcel history or comparing management units.
+<summary><strong>Use-case diagram · user roles</strong></summary>
 
 ```mermaid
-flowchart TB
-    GIS["GIS and Remote-Sensing Specialist"]
-    ENG["Agricultural Engineer"]
-    RES["Researcher"]
-    WM["Water-Management Specialist"]
-    DBA["Database Administrator"]
-    FARM["Farmer"]
-
-    subgraph SYSTEM["Agricultural Water-Management Decision-Support System"]
-        direction TB
-        UC01(["UC-01: Import parcel geometries"])
-        UC02(["UC-02: Register satellite acquisitions and derived observations"])
-        UC03(["UC-03: Query parcel history by date range"])
-        UC04(["UC-04: Compare management units"])
-        UC05(["UC-05: Identify parcels above an ETa threshold"])
-        UC06(["UC-06: Review irrigation events"])
-        UC07(["UC-07: Examine meteorological conditions"])
-        UC08(["UC-08: Maintain database integrity"])
-        UC09(["UC-09: View authorised parcel information"])
+flowchart LR
+    F["Farmer / public visitor"]
+    E["Agricultural engineer / researcher"]
+    W["Water manager"]
+    G["GIS specialist / database administrator"]
+    subgraph Portal["Public GIS decision support"]
+        P1(["P-01 Select parcel and date"])
+        P2(["P-02 Compare management units"])
+        P3(["P-03 Filter ETa threshold"])
+        P4(["P-04 Query nearby polygons"])
+        P5(["P-05 Inspect irrigation"])
+        C(["Download results CSV"])
     end
-
-    GIS --- UC01
-    GIS --- UC02
-    ENG --- UC03
-    ENG --- UC05
-    ENG --- UC07
-    RES --- UC03
-    RES --- UC07
-    WM --- UC04
-    WM --- UC06
-    DBA --- UC08
-    FARM --- UC09
-
-    classDef actor fill:#192B3C,stroke:#619FCB,color:#E1EDF7,stroke-width:1.5px;
-    classDef data fill:#30263F,stroke:#AA86CF,color:#EEE4FA,stroke-width:1.5px;
-    classDef analysis fill:#20372F,stroke:#72B69B,color:#E0F2E9,stroke-width:1.5px;
-    classDef admin fill:#3C3022,stroke:#CCA66D,color:#F4E8D5,stroke-width:1.5px;
-    classDef farmer fill:#3B2633,stroke:#C68DA9,color:#F6E2EC,stroke-width:1.5px;
-
-    class GIS,ENG,RES,WM,DBA,FARM actor;
-    class UC01,UC02 data;
-    class UC03,UC04,UC05,UC06,UC07 analysis;
-    class UC08 admin;
-    class UC09 farmer;
-
-    style SYSTEM fill:#111820,stroke:#465465,color:#C6D2DF,stroke-width:1px;
-    linkStyle default stroke:#718399,stroke-width:1px;
+    subgraph Offline["Controlled preparation"]
+        I(["Import and validate geometry"])
+        D(["Generate observations and publish snapshot"])
+    end
+    F --> P1
+    F --> P3
+    F --> P5
+    E --> P1
+    E --> P4
+    E --> C
+    W --> P2
+    W --> P3
+    W --> P5
+    G --> I
+    G --> D
 ```
 
 [Full diagram notes](diagrams/03_Use_Case_Diagram.md)
 
 </details>
 
-## Stakeholders
-
-Farmers and water user associations can use parcel summaries and management-unit comparisons. The State Hydraulic Works (DSİ), the Ministry of Agriculture and Forestry, and local authorities are potential beneficiaries for planning and monitoring. Universities and researchers can use non-confidential results for agricultural water-management studies.
-
-## Requirements and Diagrams
-
-| # | Requirement | How it is demonstrated |
-|---|---|---|
-| 1 | Store and link spatial records in PostGIS. | The ER diagram and nine-table schema connect parcels, management units, observations and irrigation records through keys. |
-| 2 | Identify real and synthetic data sources. | The database includes real Landsat catalogue records and at least 200 synthetic records per demo table. The Ministry geometry is used for a separate spatial analysis. |
-| 3 | Retrieve a parcel's observations by date. | Q-01 returns ETa, NDVI and surface temperature for the selected parcel and date range. |
-| 4 | Compare ETa and flag parcels above an adjustable threshold. | Q-02 computes area-weighted ETa by management unit. Q-03 demonstrates a 5.5 mm/day threshold using synthetic ETa values. |
-| 5 | Measure area and proximity using real geometries. | R-01–R-05 use Ministry data for area, distance and buffer intersection calculations in EPSG:32637. |
-| 6 | Show spatial query results in QGIS. | The maps show the 58 synthetic parcels above the ETa threshold and 61.98 ha of Ministry geometry inside the 1 km buffer. |
-
 <details>
-<summary><strong>Functional Requirements · FR-01 to FR-08</strong></summary>
+<summary><strong>Sequence diagram · parcel history</strong></summary>
 
-#### FR-01 – Parcel Management
+```mermaid
+sequenceDiagram
+    actor A as GIS administrator
+    participant DB as PostGIS
+    participant S as Static site
+    actor U as Farmer or visitor
+    participant B as Browser
+    A->>DB: Load geometry and synthetic records
+    A->>DB: Execute P-01 to P-05 views
+    DB-->>A: Query outputs
+    A->>S: Publish geometry and query snapshot
+    U->>B: Open GIS dashboard
+    B->>S: Request HTML and data
+    S-->>B: Static query snapshot
+    U->>B: Click parcel and select date
+    B->>B: Filter observations by code and date
+    alt Valid ETa
+        B-->>U: Map, values and line chart
+    else Missing or invalid observation
+        B-->>U: Show missing and exclude from mean
+    end
+    U->>B: Request CSV
+    B-->>U: Download filtered result
+```
 
-The system shall store agricultural parcel geometries and non-identifying parcel codes.
-
-#### FR-02 – Water-Management Units
-
-The system shall associate each agricultural parcel with an appropriate water-management unit.
-
-#### FR-03 – Satellite Acquisition Management
-
-The system shall store information about Landsat 8/9 acquisitions, including satellite, sensor, acquisition date, product identifier and processing level.
-
-#### FR-04 – Evapotranspiration Observations
-
-The system shall store SEBAL-derived actual evapotranspiration observations associated with parcels and satellite acquisitions.
-
-#### FR-05 – Environmental Indicators
-
-The system shall store relevant environmental indicators such as NDVI and land-surface temperature.
-
-#### FR-06 – Meteorological Observations
-
-The system shall store meteorological observations required for evapotranspiration analysis.
-
-#### FR-07 – Irrigation Records
-
-The system shall store artificial or permitted irrigation and water-supply records associated with parcels or management units.
-
-#### FR-08 – Data Provenance
-
-The system shall record whether data are observed, derived or synthetic.
+[Full diagram notes](diagrams/04_Sequence_Diagram.md)
 
 </details>
 
-### Business Rules and Acceptance Criteria
+## Portal queries
 
-A **business rule (BR)** defines what the system must enforce. An **acceptance criterion (AC)** states how to check that the system meets a requirement.
+| Query | Dashboard action | Initial result (15 July 2025 unless noted) |
+|---|---|---|
+| P-01 | Select parcel / view history | MAP-001 ETa 4.4 → 5.3 → 6.2 mm/day |
+| P-02 | Compare management units | 4 area-weighted means; overall 4.62 mm/day |
+| P-03 | Adjust ETa threshold | 63 above 5.5; 127 at or below; 10 invalid |
+| P-04 | Reference point radius | 7 within 750 m; nearest 277.68 m |
+| P-05 | July applied irrigation | 200 totals; 1,079,539.67 m³ synthetic |
 
-| Business rule | Acceptance check |
-|---|---|
-| **BR-01/02 · Identifiers and parcel membership.** Every table has a unique primary key. Each demo parcel belongs to exactly one management unit. | **AC-01/03.** Inspect the primary and foreign keys. An insert referencing a nonexistent management unit must be rejected. |
-| **BR-03 · Valid parcel geometry.** Store valid polygonal geometry and use EPSG:32637 for metric area and distance calculations. | **AC-02.** Check the SRID and verify that `ST_IsValid` returns true for the stored geometries. |
-| **BR-06/07/09 · Observation and measurement rules.** Allow one environmental observation per parcel and scene. NDVI ranges from −1 to 1, and irrigation volume must be positive. | **AC-05/06.** Attempt a duplicate parcel–scene record, an out-of-range NDVI, and a non-positive irrigation volume. Each must be rejected. |
-| **BR-10/13 · Data provenance and demo records.** Distinguish observed, derived and synthetic data. Include at least 200 synthetic records per demo table and one documented real dataset. | **AC-07/08/09.** Filter by provenance, count the synthetic records per table, and query the imported Landsat catalogue records. |
-| **BR-11/12 · Quality and interpretation.** Store missing measurements as NULL, exclude unreliable observations from default summaries, and record ETa and irrigation volume separately. | **AC-10/11.** Run all five demo queries. Check that flagged records are excluded and that the Q-03 result can be displayed in QGIS. |
+[Portal SQL seed](sql/08_portal_demo.sql) · [Five SQL views](sql/09_portal_queries.sql) · [Export SQL](sql/10_export_portal.sql) · [Result verification](tests/portal_summary.json)
 
-[Requirements Part I](docs/05_Requirements_Part_I.md) · [Requirements Part II](docs/07_Requirements_Part_II.md)
+The new snapshot was produced by executing the five view definitions in SQLite using GDAL/GEOS for metric geometry operations. PostGIS scripts are supplied for reproduction, not claimed executed on the student's server. The previous PostGIS/QGIS results below remain separately accessible.
 
-Open the diagram panels under [Mini-World](#mini-world), [Actors and Users](#actors-and-users) and [Parcel Queries and Results](#parcel-queries-and-results).
+## SDGs and literature
 
-## Project Objectives
-- Monitor agricultural water consumption.
-- Analyse spatial and temporal variations in evapotranspiration.
-- Develop a relational spatial database.
-- Support agricultural water management decisions through spatial queries.
-- Contribute to sustainable water resource management.
+SDG 6.4 (water-use efficiency and water stress) is the principal alignment, complemented by SDG 2.4. The prototype demonstrates parcel-level evidence, not official SDG indicators. Karatas et al. (2009), *Agricultural Water Management*, used SEBAL and water-supply context to compare water-user associations. This inspired the unit-level ETa and irrigation query structure. [SDG analysis](docs/02_SDG_Alignment.md) · [Scopus article and literature review](docs/03_Literature_Review.md)
 
-## Sustainable Development Goals
-- SDG 6: Clean Water and Sanitation
-- SDG 2: Zero Hunger
-- SDG 13: Climate Action
+## Implementation and deployment
 
-## Proposed Technologies
-- PostgreSQL
-- PostGIS
-- Python
-- QGIS
-- Landsat 8/9
-- SEBAL
+PostgreSQL/PostGIS model, QGIS, GDAL, SQL, JavaScript, HTML and CSS. Run the old schema/seed and new portal scripts in sequence; open the static site locally or through GitHub Pages. For Pages select **Settings → Pages → Deploy from a branch → main / (root) → Save** if not already enabled. [Detailed instructions](sql/README.md)
 
-## Project Schedule
-- 8 December: Problem definition and initial requirements.
-- 15 December: [System requirements and design diagrams](#requirements-and-diagrams).
-- 22 December: Database implementation and spatial queries.
-- 27 December: Final report.
+## Project schedule
 
-## Parcel Queries and Results
+- 8 December: problem definition, SDGs, requirements I.
+- 15 December: requirements II and four diagrams.
+- 22 December: database realization, five queries, QGIS.
+- 26 December: revised GIS portal, selected source geometry and related queries.
+- 27 December: final report submission (maximum 10 pages).
+
+[Editable final report draft](docs/Final_Report.md)
+
+## Previous database demonstrations (Stage 3)
 
 Select a dataset below to view its parcel map, SQL, result table and charts.
 
@@ -495,7 +466,7 @@ Follow the parcel-history request from the user through input validation and the
 
 ![Q-01 sequence diagram showing the parcel history request, validation, database query and returned result](outputs/Harran_Q01_Sequence.jpg)
 
-[Full diagram notes](diagrams/04_Sequence_Diagram.md)
+The old sequence image documents the Stage 3 query; the revised sequence diagram is in the design section above.
 
 </details>
 
@@ -546,5 +517,3 @@ The red outline shows the 1 km buffer. Purple marks the portions of Ministry pol
 
 </details>
 
-## Project Status
-The Stage 3 PostGIS schema, demo dataset, Landsat metadata import and five SQL queries are available in the [database implementation guide](sql/README.md).

@@ -1,0 +1,86 @@
+{
+  "count": 200,
+  "area_ha": 2983.84,
+  "daily": [
+    {
+      "date": "2025-07-15",
+      "valid": 190,
+      "above": 63,
+      "weighted_eta": 4.62
+    },
+    {
+      "date": "2025-07-23",
+      "valid": 190,
+      "above": 64,
+      "weighted_eta": 4.961
+    },
+    {
+      "date": "2025-07-31",
+      "valid": 190,
+      "above": 65,
+      "weighted_eta": 5.106
+    }
+  ],
+  "nearby": 7,
+  "nearest_m": 277.68,
+  "irrigation_m3": 1079539.67,
+  "first_history": [
+    {
+      "code": "MAP-001",
+      "date": "2025-07-15",
+      "eta": 4.4,
+      "ndvi": 0.38,
+      "lst": 31.0,
+      "quality": "valid",
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "MAP-001",
+      "date": "2025-07-23",
+      "eta": 5.3,
+      "ndvi": 0.45,
+      "lst": 33.0,
+      "quality": "valid",
+      "data_origin": "synthetic"
+    },
+    {
+      "code": "MAP-001",
+      "date": "2025-07-31",
+      "eta": 6.2,
+      "ndvi": 0.52,
+      "lst": 35.0,
+      "quality": "valid",
+      "data_origin": "synthetic"
+    }
+  ],
+  "first_units": [
+    {
+      "unit": "MAP-U1",
+      "date": "2025-07-15",
+      "valid_count": 36,
+      "eta": 4.742261743658943,
+      "area_m2": 4294803.116499322
+    },
+    {
+      "unit": "MAP-U2",
+      "date": "2025-07-15",
+      "valid_count": 56,
+      "eta": 4.496398024618186,
+      "area_m2": 9774226.230649846
+    },
+    {
+      "unit": "MAP-U3",
+      "date": "2025-07-15",
+      "valid_count": 61,
+      "eta": 4.5245875063981265,
+      "area_m2": 7944407.266300631
+    },
+    {
+      "unit": "MAP-U4",
+      "date": "2025-07-15",
+      "valid_count": 37,
+      "eta": 4.860542673753725,
+      "area_m2": 6014810.066400754
+    }
+  ]
+}
