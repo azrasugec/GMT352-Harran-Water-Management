@@ -13,6 +13,9 @@ Instructor: Dr. Berk Anbaroğlu
 
 ## Project overview
 
+Repository: https://github.com/azrasugec/GMT352-Harran-Water-Management  
+Dashboard: https://azrasugec.github.io/GMT352-Harran-Water-Management/portal/
+
 A read-only GIS decision-support prototype for farmers, agricultural engineers, water managers and other interested users in the Harran Plain. Select a field and date, view ETa, NDVI and surface temperature, explore thematic layers and query results, compare management units and review applied irrigation records.
 
 ![GIS decision-support analysis: real source geometry with illustrative ETa](outputs/Harran_Portal_Summary.jpg)
@@ -23,7 +26,7 @@ If GitHub Pages is not enabled yet, download the repository and open `portal/ind
 
 ## Study area
 
-Harran Plain, Şanlıurfa, Türkiye. Spatial calculations use WGS 84 / UTM 37N (EPSG:32637). The supplied dissolved GPKG contains 7,434 components. The new prototype uses 200 valid components, selected near 38.99° E, 36.82° N, with source areas 2–30 ha. Selection is reproducible in [select_parcels.py](scripts/select_parcels.py). Raw GPKG and ownership attributes are not published; source sharing terms should be verified.
+Harran Plain, Şanlıurfa, Türkiye. Spatial calculations use WGS 84 / UTM 37N (EPSG:32637). The supplied dissolved GPKG contains 7,434 components. The new prototype uses 200 valid components, selected near 38.99° E, 36.82° N, with source areas 2–30 ha. Selection is reproducible in [select_parcels.py](scripts/select_parcels.py). The geometry was supplied for coursework; permission for public redistribution has not been established. The original GeoPackage and ownership attributes are excluded.
 
 ![Harran source geometry overview](outputs/Harran_Parcel_Boundaries.jpg)
 
@@ -347,36 +350,7 @@ classDiagram
 <details>
 <summary><strong>Use-case diagram · user roles</strong></summary>
 
-```mermaid
-flowchart LR
-    F["Farmer / public visitor"]
-    E["Agricultural engineer / researcher"]
-    W["Water manager"]
-    G["GIS specialist / database administrator"]
-    subgraph Portal["Public GIS decision support"]
-        P1(["P-01 Select parcel and date"])
-        P2(["P-02 Compare management units"])
-        P3(["P-03 Filter ETa threshold"])
-        P4(["P-04 Query nearby polygons"])
-        P5(["P-05 Inspect irrigation"])
-        C(["Download results CSV"])
-    end
-    subgraph Offline["Controlled preparation"]
-        I(["Import and validate geometry"])
-        D(["Generate observations and publish snapshot"])
-    end
-    F --> P1
-    F --> P3
-    F --> P5
-    E --> P1
-    E --> P4
-    E --> C
-    W --> P2
-    W --> P3
-    W --> P5
-    G --> I
-    G --> D
-```
+![UML use-case diagram showing actors, elliptical use cases and an include dependency](diagrams/Use_Case_UML.svg)
 
 [Full diagram notes](diagrams/03_Use_Case_Diagram.md)
 
@@ -426,7 +400,7 @@ sequenceDiagram
 
 [Portal SQL seed](sql/08_portal_demo.sql) · [Five SQL views](sql/09_portal_queries.sql) · [Export SQL](sql/10_export_portal.sql) · [Result verification](tests/portal_summary.json)
 
-The new snapshot was produced by executing the five view definitions in SQLite using GDAL/GEOS for metric geometry operations. PostGIS scripts are supplied for reproduction, not claimed executed on the student's server. The previous PostGIS/QGIS results below remain separately accessible.
+The new snapshot was produced by executing the five view definitions in SQLite using GDAL/GEOS for metric geometry operations. Equivalent PostGIS scripts provide a reproducible export workflow. The archived Stage 3 PostGIS queries and QGIS desktop map document the original implementation.
 
 ## SDGs and literature
 
