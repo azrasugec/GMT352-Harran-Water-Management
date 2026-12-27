@@ -36,7 +36,7 @@ However, this project will not directly calculate the official SDG Indicator 6.4
 
 The database can help identify spatial and temporal patterns of agricultural water consumption. These patterns may support water-stress studies when combined with information about freshwater withdrawals and available freshwater resources.
 
-However, ETa alone does not represent total freshwater withdrawal. Therefore, the project will not claim to directly calculate the official SDG Indicator 6.4.2. It will provide supporting geospatial evidence for water-resource monitoring and decision-making.
+P-05 sums applied irrigation volumes by parcel and month. When supplied by measured freshwater records, its totals can support estimates of agricultural withdrawals after accounting for conveyance losses, reuse and avoiding double counting. Renewable freshwater resources and environmental flow requirements are also necessary for Indicator 6.4.2. However, ETa alone does not represent total freshwater withdrawal. Therefore, the project will not claim to directly calculate the official SDG Indicator 6.4.2. It will provide supporting geospatial evidence for water-resource monitoring and decision-making.
 
 ## Secondary Sustainable Development Goals
 
