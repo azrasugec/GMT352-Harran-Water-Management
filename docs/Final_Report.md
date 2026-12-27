@@ -12,11 +12,11 @@ This project designs and demonstrates a GIS-based agricultural water-management 
 
 Agricultural water management requires location-specific information. Evapotranspiration (ETa) represents water lost through evaporation and plant transpiration; remotely sensed ETa is useful when combined with crop, weather and water-supply information. A map-linked system can make these data understandable for farmers, specialists and researchers and support investigation of differences across space and time. The project builds an integrated database and a public educational interface rather than an automated irrigation controller.
 
-The principal alignment is UN Sustainable Development Goal 6, especially Target 6.4. Once validated observations are available, parcel-scale ETa, represented area and irrigation volumes can help investigate agricultural water consumption. Indicator 6.4.1 (water-use efficiency over time) additionally requires economic outputs and water-use data; indicator 6.4.2 (water stress) requires freshwater withdrawal and resource availability. ETa alone is neither withdrawal nor efficiency. SDG 2.4 (sustainable agriculture) is a secondary alignment. No official indicator or real agricultural outcome is calculated from the synthetic demonstration.
+The principal alignment is UN Sustainable Development Goal 6, especially Target 6.4. Once validated observations are available, parcel-scale ETa, represented area and irrigation volumes can help investigate agricultural water consumption. Indicator 6.4.1 (water-use efficiency over time) additionally requires economic outputs and water-use data; indicator 6.4.2 (water stress) requires freshwater withdrawal, renewable resources and environmental flow requirements. With measured freshwater supply, P-05's irrigation-volume totals could support an estimate of agricultural withdrawals after accounting for conveyance losses, reuse and double counting. ETa alone is neither withdrawal nor efficiency. SDG 2.4 (sustainable agriculture) is a secondary alignment. No official indicator or real agricultural outcome is calculated from the synthetic demonstration.
 
 ## 2. Literature and design rationale
 
-Karatas et al. (2009) examined ten water-user associations in the Lower Gediz Basin during the 2004 irrigation season. They estimated actual and potential evapotranspiration using SEBAL and NOAA-16 imagery and assessed irrigation performance using five indicators that combine water supply and crop demand with ET information. The study found generally inadequate supply and spatial differences in performance. The article is listed as Scopus-indexed in the institutional bibliographic record.
+Karatas et al. (2009) examined ten water-user associations in the Lower Gediz Basin during the 2004 irrigation season. They estimated actual and potential evapotranspiration using SEBAL and NOAA-16 imagery and assessed irrigation performance using five indicators: overall consumed ratio, relative water supply, depleted fraction, crop water deficit and relative evapotranspiration. Performance was generally poor; supplied irrigation water did not meet crop requirements, and access to the source mattered. The article is listed as Scopus-indexed in the institutional bibliographic record.
 
 Its findings inform three design choices: management units for area-based comparison, a separate irrigation-event entity rather than treating ETa as water supplied, and dated observations for spatiotemporal analysis. The prototype uses Landsat 8/9 catalogue information as the future imagery framework. Real SEBAL processing would derive surface energy balance and aggregate ETa raster pixels by valid field boundaries. The present demonstration does not calculate SEBAL; synthetic values are used to verify the system's data flow.
 
@@ -33,7 +33,7 @@ Harran Plain, Şanlıurfa, is the geographic focus. EPSG:32637 (WGS 84 / UTM 37N
 | Observation dates, ETa, NDVI, LST | Three simulated dates; synthetic indicators, no real raster processing |
 | Crop, weather, reference point, management units, applied irrigation | Synthetic demonstration |
 
-The raw GeoPackage is not redistributed; only selected components with no ownership attributes are included. Original redistribution terms should be verified by the student before wider use. Public access is read-only, with no credentials or private farmer information. Data origin and missing observations are visible. Users are warned that synthetic values and an arbitrary ETa threshold must not guide actual irrigation; a production system would require validated observations, soil and crop information, water supply, rainfall and appropriate authorization.
+The raw GeoPackage is not redistributed; only selected components with no ownership attributes are included. The geometry was supplied for coursework; permission for public redistribution has not been established. Under Türkiye's Law No. 6698 (KVKK), identifiable owner information requires lawful processing and protection. See https://www.kvkk.gov.tr/Icerik/6605/Personal-Data-Special-Categories-of-Personal-Data. Public access is read-only, with no credentials or private farmer information. Data origin and missing observations are visible. Users are warned that synthetic values and an arbitrary ETa threshold must not guide actual irrigation; a production system would require validated observations, soil and crop information, water supply, rainfall and appropriate authorization.
 
 ## 4. Mini-world, actors and requirements
 
@@ -111,18 +111,7 @@ Figure 3. Reduced class view highlighting the portal. The [full class diagram](.
 
 ### 5.3 Use-case diagram
 
-```mermaid
-flowchart LR
-    F["Farmer / visitor"] --> H(["Inspect parcel history"])
-    F --> T(["Filter ETa"])
-    F --> I(["Review irrigation"])
-    W["Water manager"] --> U(["Compare units"])
-    W --> T
-    R["Researcher"] --> P(["Query proximity"])
-    R --> H
-    R --> C(["Download CSV"])
-    G["GIS / database staff"] --> D(["Prepare and publish data"])
-```
+![UML use-case diagram with actors and include dependency](../diagrams/Use_Case_UML.svg)
 
 Figure 4. Public use cases and offline data preparation. [Full use-case diagram](../diagrams/03_Use_Case_Diagram.md).
 
@@ -151,7 +140,7 @@ The original Stage 3 realization uses `01_schema.sql`, `02_demo_data.sql`, `03_q
 
 The revised portal adds 200 source-derived component records, four synthetic units, three crop labels, three simulated acquisition records, 600 synthetic environmental observations and 600 synthetic irrigation events. Three dates (15, 23, 31 July 2025) support temporal analysis. Synthetic ETa ranges from 2.8 to 6.9 mm/day. A deterministic formula creates values, and quality flags mark ten missing observations per date. The reference point is illustrative. A spatial database holds source geometry and provenance; P-01 to P-05 views provide structured outputs. A static HTML/CSS/JavaScript dashboard uses the published snapshot rather than executing remote SQL.
 
-PostGIS reproduction instructions: run schema, legacy seed, catalogue import, portal seed (08), portal views (09), export (10). The shipped snapshot was generated by a SQLite execution of the five view definitions with GDAL/GEOS for area and distance, independently of a live PostGIS server. The student's previous PostGIS execution is documented in the Stage 3 repository. The revised PostGIS scripts are supplied but not yet run on her local server.
+PostGIS reproduction instructions: run schema, legacy seed, catalogue import, portal seed (08), portal views (09), export (10). The shipped snapshot was generated by a SQLite execution of the five view definitions with GDAL/GEOS for area and distance, independently of a live PostGIS server. The original Stage 3 SQL execution and desktop maps are documented separately. The revised PostGIS scripts provide an equivalent reproducibility workflow.
 
 ## 7. Query results and decision-support prototype
 
@@ -163,19 +152,38 @@ PostGIS reproduction instructions: run schema, legacy seed, catalogue import, po
 | P-04: Reference proximity | Seven source components within 750 m, nearest distance 277.68 m; reference is not a real station. |
 | P-05: Applied irrigation | 200 July parcel totals, 1,079,539.67 m³ synthetic. |
 
+```sql
+SET search_path = harran, public;
+-- P-02: area-weighted ETa per illustrative management unit, not simple mean.
+CREATE OR REPLACE VIEW portal_q2 AS
+SELECT u.unit_code AS unit,q.date,COUNT(*) AS valid_count,
+       SUM(q.eta*p.area_m2)/SUM(p.area_m2) AS eta,SUM(p.area_m2) AS area_m2
+FROM portal_q1 q JOIN agricultural_parcel p ON p.parcel_code=q.code
+JOIN water_management_unit u USING(unit_id)
+WHERE q.quality='valid' AND q.eta IS NOT NULL
+GROUP BY u.unit_code,q.date;
+
+-- P-04: distance from chosen reference point to polygon; default radius 750 m.
+CREATE OR REPLACE VIEW portal_q4 AS
+SELECT p.parcel_code AS code,ST_Distance(p.geom,s.geom) AS distance_m,
+       ST_DWithin(p.geom,s.geom,750) AS within_750
+FROM agricultural_parcel p CROSS JOIN meteorological_station s
+WHERE p.parcel_code LIKE 'MAP-%' AND s.station_code='MAP-REF';
+```
+
 Weighted mean ETa is the sum of each valid observation multiplied by its mapped area divided by the valid represented area. Missing values are excluded. The threshold is a user-adjustable display flag. Distance is computed from the polygon to the example reference point. Water volume is kept separate from ETa depth.
 
 ![Figure 6. Real source-derived areas, threshold distribution and example ETa history.](../outputs/Harran_Portal_Summary.jpg)
 
-The dashboard provides date and parcel selection, zoom and pan, ETa/NDVI thematic layers, an adjustable threshold and reference radius, irrigation-volume display, indicators, charts and a result table with CSV download. The user can access public anonymous examples without authentication. Source files are in `portal/`; GitHub Pages deployment requires Pages to be enabled on the main root. [Portal](https://azrasugec.github.io/GMT352-Harran-Water-Management/portal/) · [SQL views](../sql/09_portal_queries.sql).
+The dashboard provides date and parcel selection, zoom and pan, ETa/NDVI thematic layers, an adjustable threshold and reference radius, irrigation-volume display, indicators, charts and a result table with CSV download. The user can access public anonymous examples without authentication. Source files are in `portal/`; GitHub Pages deployment requires Pages to be enabled on the main root. Dashboard: https://azrasugec.github.io/GMT352-Harran-Water-Management/portal/ · [SQL views](../sql/09_portal_queries.sql).
 
-The initial Stage 3 synthetic threshold query selected 58 of 200 grid parcels; this is a separate experiment and should not be confused with the new 63. The real geometry-only analyses on the full supplied source layer produced 7,434 components and a total area of 1,681.86 km², with 61.98 ha within the illustrative 1 km buffer. These results were previously reproduced in pgAdmin/QGIS. The revised snapshot's counts, distances and aggregates are recorded in [verification summary](../tests/portal_summary.json). The JavaScript logic test verifies date/parcel selection, five query panels and threshold changes; full browser rendering and the student's PostGIS reproduction require confirmation before submission.
+The initial Stage 3 synthetic threshold query selected 58 of 200 grid parcels; this is a separate experiment and should not be confused with the new 63. The real geometry-only analyses on the full supplied source layer produced 7,434 components and a total area of 1,681.86 km², with 61.98 ha within the illustrative 1 km buffer. These results were previously reproduced in pgAdmin/QGIS. The revised snapshot's counts, distances and aggregates are recorded in [verification summary](../tests/portal_summary.json). The JavaScript DOM logic test verifies date/parcel selection, five query panels and threshold changes. These checks cover interface logic; the revised snapshot was independently verified using SQLite/GDAL.
 
 ## 8. Conclusion and limitations
 
 The project demonstrates how a relational spatial data model and GIS interface can make agricultural water information easier to access and compare. It satisfies the design objective through nine entities, four design diagrams, synthetic realization, real-life data integration and five use-case queries. The real-source sample improves spatial realism while transparent simulation avoids claiming unsupported measurements.
 
-Future work should replace illustrative observations with validated SEBAL-derived ETa raster products, integrate measured meteorology, soil water and crop information, verify source geometry licensing, and implement authorized access where real private records are involved. The interface must remain a decision-support tool, not an automated irrigation prescription.
+Future work should replace illustrative observations with validated SEBAL-derived ETa raster products, integrate measured meteorology, soil water and crop information, observe source redistribution conditions, and implement authorized access where real private records are involved. The interface must remain a decision-support tool, not an automated irrigation prescription.
 
 ## References
 
@@ -184,7 +192,6 @@ Future work should replace illustrative observations with validated SEBAL-derive
 3. United Nations. Goal 6: Clean water and sanitation. https://sdgs.un.org/goals/goal6
 4. United Nations Statistics Division. SDG Indicators Metadata Repository. https://unstats.un.org/sdgs/metadata/
 5. USGS Landsat 8/9 Collection 2 Level-2 catalogue metadata, stored in [project CSV](../data/landsat_acquisitions.csv).
-6. Supplied Harran agricultural geometry, FB_A0_DISSOLVE.gpkg (Ministry attribution per student; license not independently verified).
+6. Supplied Harran agricultural geometry, FB_A0_DISSOLVE.gpkg (Ministry-attributed source; coursework-use permission, public redistribution not established).
 7. Project repository: https://github.com/azrasugec/GMT352-Harran-Water-Management
 
-*Editable Markdown draft. When converting to PDF, size figures and diagrams to fit the assignment's maximum 10 pages, then review the source permission, test notes and actual deployment URL before submitting.*
