@@ -70,8 +70,7 @@ below come from the synthetic demonstration dataset.
 | Q-05 Irrigation totals by parcel and provenance | 200 |
 
 The CSV was loaded using PostgreSQL COPY through the test runtime. The
-documented psql workflow uses its client-side copy command. The QGIS
-desktop display has not been tested.
+documented psql workflow uses its client-side copy command. The original Stage 3 QGIS desktop display and the exported map were examined separately in QGIS (see map below). The revised portal visualization uses the static snapshot.
 
 ## Stage 3 map
 
@@ -95,7 +94,7 @@ psql -d harran_water -f sql/10_export_portal.sql
 
 08 imports the selected source components from the committed CSV and adds MAP-* records; it does not remove SYN-* records. 09 installs the five views and prints example results. 10 exports them to portal/data.js. In pgAdmin use SQL 09 after running the loader in psql. In QGIS, load agricultural_parcel and filter parcel_code LIKE 'MAP-%'; join observations by parcel code using portal_q1 and select a date. A browser can open portal/index.html without a database or internet connection.
 
-The shipped snapshot was independently built by SQLite plus GDAL/GEOS using the same five view definitions (scripts/build_snapshot.py). Run with system Python and GDAL. The local PostGIS export is a reproducibility route, not a claim of a second PostGIS execution.
+The shipped snapshot was independently built by SQLite plus GDAL/GEOS using the same five view definitions (scripts/build_snapshot.py). Run with system Python and GDAL. The equivalent PostGIS export scripts provide an alternative reproducible workflow; the published revised snapshot was verified using SQLite/GDAL.
 
 ### Static deployment
 
